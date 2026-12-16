@@ -2,7 +2,8 @@ import React from 'react';
 import Head from 'next/head';
 import { GetStaticProps, GetStaticPaths } from 'next';
 import CurrentTimeAndIftarCountdown from '@/components/time/currentTime';
-import { getAllCityDistrictPairs, getCityFromSlug, getDistrictFromSlug } from '@/utils/slugify';
+import { getAllCityDistrictPairs, getCityFromSlug, getDistrictFromSlug, toSlug } from '@/utils/slugify';
+import { turkeyLocations } from '@/data/turkeyLocations';
 import Link from 'next/link';
 import { getPageData, PageData } from '@/lib/diyanet';
 import { SEASON_YEAR } from '@/config';
@@ -13,9 +14,10 @@ interface DistrictPageProps extends PageData {
     district: string;
     citySlug: string;
     districtSlug: string;
+    siblings: { name: string; slug: string }[];
 }
 
-const DistrictPage = ({ city, district, citySlug, districtSlug, days, hijri }: DistrictPageProps) => {
+const DistrictPage = ({ city, district, citySlug, districtSlug, siblings, days, hijri }: DistrictPageProps) => {
     const title = `${district} İftar Vakti ${SEASON_YEAR} - ${city} İftar ve Sahur Saatleri | İftarVaktim`;
     const description = `${city} ${district} iftar vakti: ${todayLine(days)}Sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. ${district} bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı.`;
     const canonicalUrl = `https://www.iftarvaktim.com/${citySlug}/${districtSlug}`;
@@ -107,6 +109,23 @@ const DistrictPage = ({ city, district, citySlug, districtSlug, days, hijri }: D
                             <span className="text-gray-800 font-medium">{district}</span>
                         </nav>
                     </div>
+
+                    {siblings.length > 0 && (
+                        <div className="max-w-4xl mx-auto mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                            <h2 className="text-lg font-bold text-gray-800 mb-4">{city} Diğer İlçeleri İftar Saatleri</h2>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                                {siblings.map(d => (
+                                    <Link
+                                        key={d.slug}
+                                        href={`/${citySlug}/${d.slug}`}
+                                        className="text-sm text-primary-600 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg transition-colors"
+                                    >
+                                        {d.name}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </main>
         </>
@@ -142,6 +161,10 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
             district,
             citySlug,
             districtSlug,
+            // shortcut: coğrafi komşuluk verisi yok, aynı ilin diğer ilçeleri listelenir; ilçe koordinatı eklenirse en yakınlara indir
+            siblings: (turkeyLocations[city] || [])
+                .map(name => ({ name, slug: toSlug(name) }))
+                .filter(d => d.slug !== districtSlug),
             ...getPageData(citySlug, districtSlug),
         },
         revalidate: 3600,
