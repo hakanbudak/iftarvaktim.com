@@ -15,4 +15,14 @@ export const articles = [
         title: 'İftar ve Sahur Vakitlerini Nereden Alıyoruz?',
         description: 'İftarVaktim\'deki bütün vakitler Diyanet İşleri Başkanlığı\'nın ilçe bazında yayımladığı vakitlerdir. Verinin nasıl alındığını ve ne sıklıkla güncellendiğini açıklıyoruz.',
     },
+    {
+        slug: 'iftari-ilk-ve-son-acan-iller',
+        title: 'Türkiye\'de İftarı İlk ve Son Açan İller',
+        description: 'Bugün Türkiye\'de iftarı ilk hangi il açıyor, en son hangisi? 81 ilin iftar saatleri, en erkenden en geçe sıralı ve Diyanet vakitleriyle.',
+    },
+    {
+        slug: 'imsakiye-nedir',
+        title: 'İmsakiye Nedir, Nasıl Okunur?',
+        description: 'İmsakiye, Ramazan boyunca imsak ve iftar vakitlerini gün gün gösteren çizelgedir. Sütunların ne anlama geldiğini ve hangi saate bakmanız gerektiğini örnekle anlatıyoruz.',
+    },
 ] as const;
