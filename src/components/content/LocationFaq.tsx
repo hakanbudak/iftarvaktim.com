@@ -20,7 +20,7 @@ export const todayLine = (days: Days) => {
 const LocationFaq = ({ place, heading, days }: { place: string; heading?: string; days: Days }) => {
     const [today, tomorrow] = Object.keys(days);
     if (!today) return null;
-    const [imsak, , , , aksam] = days[today].split(' ');
+    const [imsak, gunes, ogle, ikindi, aksam, yatsi] = days[today].split(' ');
     const date = dateLabel(today);
 
     const faq = [
@@ -31,6 +31,10 @@ const LocationFaq = ({ place, heading, days }: { place: string; heading?: string
         const [tImsak, , , , tAksam] = days[tomorrow].split(' ');
         faq.push([`${place} için yarın iftar saat kaçta?`, `${dateLabel(tomorrow)} günü ${place} için iftar vakti ${tAksam}, imsak vakti ${tImsak}.`]);
     }
+    faq.push([
+        `${place} için bugün namaz vakitleri nedir?`,
+        `${date} günü ${place} namaz vakitleri: imsak ${imsak}, güneş ${gunes}, öğle ${ogle}, ikindi ${ikindi}, akşam ${aksam}, yatsı ${yatsi}.`,
+    ]);
     faq.push([
         `${place} iftar vakitleri hangi kaynaktan alınıyor?`,
         `Vakitler Diyanet İşleri Başkanlığı'nın ${place} için yayımladığı vakitlerdir; İftarVaktim ayrıca hesaplama yapmaz, dakikalar Diyanet ile aynıdır.`,

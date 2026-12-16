@@ -4,6 +4,8 @@ import CurrentTimeAndIftarCountdown from "@/components/time/currentTime";
 import { useLocationRedirect } from '@/hooks/useLocation';
 import { getPageData, PageData } from '@/lib/diyanet';
 import { SEASON_YEAR } from '@/config';
+import Link from 'next/link';
+import { getAllCitySlugs, getCityFromSlug } from '@/utils/slugify';
 import LocationFaq from '@/components/content/LocationFaq';
 
 // Konumu bilinmeyen ziyaretçi ve arama motorları İstanbul vakitlerini görür
@@ -14,7 +16,7 @@ export const getStaticProps: GetStaticProps = async () => ({
 
 export default function Home({ days, hijri }: PageData) {
   useLocationRedirect();
-  const title = `İftar Vakti ${SEASON_YEAR} - Sahur ve Namaz Vakitleri | İftarVaktim`;
+  const title = `İftar Saatleri ${SEASON_YEAR} - İftar Vakti ve Sahur Saatleri | İftarVaktim`;
   const description = `Türkiye genelinde güncel iftar vakti, sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. Bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı, şehir ve ilçe bazlı.`;
   const canonicalUrl = 'https://www.iftarvaktim.com';
 
@@ -56,6 +58,17 @@ export default function Home({ days, hijri }: PageData) {
         <div className="relative z-10 w-full max-w-7xl px-4">
           <CurrentTimeAndIftarCountdown city="İstanbul" days={days} hijri={hijri} />
           <LocationFaq place="İstanbul" heading={`İftar Vakti ${SEASON_YEAR} ve Sahur Saatleri`} days={days} />
+
+          <div className="max-w-4xl mx-auto mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <h2 className="text-lg font-bold text-gray-800 mb-4">İllere Göre İftar Saatleri</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+              {getAllCitySlugs().map(slug => (
+                <Link key={slug} href={`/${slug}`} className="text-sm text-primary-600 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg transition-colors">
+                  {getCityFromSlug(slug)}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </main>
     </>

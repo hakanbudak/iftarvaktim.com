@@ -16,7 +16,7 @@ interface DistrictPageProps extends PageData {
 }
 
 const DistrictPage = ({ city, district, citySlug, districtSlug, days, hijri }: DistrictPageProps) => {
-    const title = `${district}, ${city} İftar Vakti ${SEASON_YEAR} - Sahur Saatleri | İftarVaktim`;
+    const title = `${district} İftar Vakti ${SEASON_YEAR} - ${city} İftar ve Sahur Saatleri | İftarVaktim`;
     const description = `${city} ${district} iftar vakti: ${todayLine(days)}Sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. ${district} bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı.`;
     const canonicalUrl = `https://www.iftarvaktim.com/${citySlug}/${districtSlug}`;
 
