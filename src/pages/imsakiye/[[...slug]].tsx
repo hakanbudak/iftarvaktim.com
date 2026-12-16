@@ -96,7 +96,7 @@ export default function Imsakiye({ place, path, backHref, year, rows, cities }: 
                         {place && (<><span>›</span><Link href="/imsakiye" className="hover:text-primary-600">İmsakiye</Link></>)}
                     </nav>
 
-                    <div className="mt-4 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div className="mt-4 card-minimal p-6">
                         <h1 className="text-2xl font-bold">{heading}</h1>
                         <p className="mt-2 text-gray-600">{range}</p>
                         {place && (
@@ -109,7 +109,7 @@ export default function Imsakiye({ place, path, backHref, year, rows, cities }: 
                     </div>
 
                     {place ? (
-                        <div className="mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 overflow-x-auto">
+                        <div className="mt-6 card-minimal p-4 overflow-x-auto">
                             <table className="w-full text-sm text-center">
                                 <thead>
                                     <tr className="text-gray-500">
@@ -133,7 +133,7 @@ export default function Imsakiye({ place, path, backHref, year, rows, cities }: 
                             </table>
                         </div>
                     ) : (
-                        <div className="mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <div className="mt-6 card-minimal p-6">
                             <h2 className="text-lg font-bold mb-4">İllere Göre İmsakiye {year}</h2>
                             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                                 {cities.map(c => (
@@ -145,7 +145,7 @@ export default function Imsakiye({ place, path, backHref, year, rows, cities }: 
                         </div>
                     )}
 
-                    <div className="mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div className="mt-6 card-minimal p-6">
                         {faq.map(([q, a]) => (
                             <div key={q} className="mb-4 last:mb-0">
                                 <h2 className="font-semibold">{q}</h2>

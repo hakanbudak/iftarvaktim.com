@@ -12,6 +12,8 @@ export const useVerse = () => {
     const [verse, setVerse] = useState<VerseData | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [isPlaying, setIsPlaying] = useState<boolean>(false);
+    // Oynatıcının ilerleme çizgisi için: geçen süre ve toplam süre (saniye)
+    const [position, setPosition] = useState({ current: 0, duration: 0 });
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     useEffect(() => {
@@ -61,7 +63,9 @@ export const useVerse = () => {
     useEffect(() => {
         if (verse?.audioUrl) {
             audioRef.current = new Audio(verse.audioUrl);
-            audioRef.current.onended = () => setIsPlaying(false);
+            const audio = audioRef.current;
+            audio.onended = () => setIsPlaying(false);
+            audio.ontimeupdate = () => setPosition({ current: audio.currentTime, duration: audio.duration || 0 });
         }
     }, [verse]);
 
@@ -76,5 +80,5 @@ export const useVerse = () => {
         setIsPlaying(!isPlaying);
     };
 
-    return { verse, loading, isPlaying, togglePlay };
+    return { verse, loading, isPlaying, togglePlay, position };
 };

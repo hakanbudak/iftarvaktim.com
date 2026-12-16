@@ -119,7 +119,7 @@ const DistrictPage = ({ city, district, citySlug, districtSlug, siblings, days, 
                     </div>
 
                     {siblings.length > 0 && (
-                        <div className="max-w-4xl mx-auto mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <div className="max-w-4xl mx-auto mt-6 card-minimal p-6">
                             <h2 className="text-lg font-bold text-gray-800 mb-4">{city} Diğer İlçeleri İftar Saatleri</h2>
                             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                                 {siblings.map(d => (

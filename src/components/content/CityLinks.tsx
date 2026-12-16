@@ -1,18 +1,30 @@
 import Link from 'next/link';
 import { getAllCitySlugs, getCityFromSlug } from '@/utils/slugify';
 
-// Her sayfadan 81 ile bağlantı: arama motorlarının bütün il sayfalarına tek adımda ulaşmasını sağlar
+// Her sayfadan 81 ile bağlantı: arama motorlarının bütün il sayfalarına tek adımda ulaşmasını sağlar.
+// Kitap dizini gibi baş harfe göre gruplanır.
+const groups = getAllCitySlugs().reduce<Record<string, string[]>>((acc, slug) => {
+    const letter = (getCityFromSlug(slug) || slug).charAt(0).toLocaleUpperCase('tr');
+    (acc[letter] ||= []).push(slug);
+    return acc;
+}, {});
+
 const CityLinks = () => (
-    <div className="max-w-4xl mx-auto mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-        <h2 className="text-lg font-bold text-gray-800 mb-4">İllere Göre İftar Saatleri</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-            {getAllCitySlugs().map(slug => (
-                <Link key={slug} href={`/${slug}`} className="text-sm text-primary-600 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg transition-colors">
-                    {getCityFromSlug(slug)}
-                </Link>
+    <section className="max-w-6xl mx-auto mt-12">
+        <h2 className="font-serif text-[25px] lg:text-3xl font-semibold text-ink text-center">İllere Göre İftar Saatleri</h2>
+        <div className="mt-6 columns-2 sm:columns-3 lg:columns-5 gap-9">
+            {Object.keys(groups).sort((a, b) => a.localeCompare(b, 'tr')).map(letter => (
+                <div key={letter} className="break-inside-avoid mb-4">
+                    <p className="font-serif text-sm font-bold text-gold border-b border-brass/30 pb-1">{letter}</p>
+                    {groups[letter].map(slug => (
+                        <Link key={slug} href={`/${slug}`} className="block py-2.5 lg:py-1.5 text-[17px] lg:text-base text-ink hover:text-primary-600 hover:underline">
+                            {getCityFromSlug(slug)}
+                        </Link>
+                    ))}
+                </div>
             ))}
         </div>
-    </div>
+    </section>
 );
 
 export default CityLinks;

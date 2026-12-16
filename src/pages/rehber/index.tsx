@@ -20,7 +20,7 @@ export default function Rehber() {
                     </nav>
                     <h1 className="mt-4 text-2xl font-bold">Ramazan Rehberi</h1>
                     {articles.map(a => (
-                        <Link key={a.slug} href={`/rehber/${a.slug}`} className="block mt-4 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:border-primary-200 transition-colors">
+                        <Link key={a.slug} href={`/rehber/${a.slug}`} className="block mt-4 card-minimal p-6 hover:border-primary-200 transition-colors">
                             <h2 className="font-semibold text-primary-700">{a.title}</h2>
                             <p className="mt-1 text-sm text-gray-600">{a.description}</p>
                         </Link>

@@ -23,9 +23,16 @@ const config: Config = {
           500: '#d4a373',
           600: '#b08968',
         },
-        background: '#f8fafc',
+        background: '#F5EEE0',
+        ivory: '#FBF7EE',
+        ink: '#2A221B',
+        muted: '#6B5A48',
+        brass: '#B8924A',
+        gold: '#80601F',
+        night: '#0E1A40',
       },
       fontFamily: {
+        serif: ['var(--font-serif)', 'Iowan Old Style', 'Palatino Linotype', 'Palatino', 'Georgia', 'serif'],
         sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
       },
       animation: {

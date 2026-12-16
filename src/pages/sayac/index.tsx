@@ -32,7 +32,7 @@ export default function SayacEkle() {
                 <meta property="og:url" content={`${SITE}/sayac`} />
             </Head>
             <main className="min-h-screen bg-background text-gray-800 py-10 px-4">
-                <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div className="max-w-2xl mx-auto card-minimal p-6">
                     <nav className="text-sm text-gray-500 mb-4">
                         <Link href="/" className="hover:text-primary-600">Ana Sayfa</Link> › İftar Sayacı
                     </nav>

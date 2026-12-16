@@ -47,18 +47,18 @@ const LocationFaq = ({ place, heading, days }: { place: string; heading?: string
     };
 
     return (
-        <section className="max-w-4xl mx-auto mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <section className="max-w-4xl mx-auto mt-8 card-minimal p-6">
             <Head>
                 <script key="faq-ld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             </Head>
-            <h1 className="text-xl font-bold text-gray-800">{heading || `${place} İftar Vakti`}</h1>
-            <p className="mt-2 text-gray-600">
+            <h1 className="font-serif text-[30px] lg:text-[38px] leading-[1.15] font-bold text-ink">{heading || `${place} İftar Vakti`}</h1>
+            <p className="mt-3 text-[17px] leading-[1.7] text-ink">
                 {place} için {date} günü iftar vakti <strong>{aksam}</strong>, sahurun bittiği imsak vakti <strong>{imsak}</strong>.
             </p>
             {faq.map(([q, a]) => (
-                <div key={q} className="mt-4">
-                    <h2 className="font-semibold text-gray-800">{q}</h2>
-                    <p className="mt-1 text-sm text-gray-600">{a}</p>
+                <div key={q} className="mt-5 pt-5 border-t border-brass/25">
+                    <h2 className="font-serif text-[19px] lg:text-xl font-semibold text-ink"><span className="text-brass" aria-hidden="true">✦ </span>{q}</h2>
+                    <p className="mt-1.5 text-[17px] leading-[1.7] text-muted">{a}</p>
                 </div>
             ))}
         </section>

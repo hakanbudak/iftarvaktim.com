@@ -44,11 +44,11 @@ const Article = ({ slug, children }: { slug: (typeof articles)[number]['slug']; 
                         <span>›</span>
                         <Link href="/rehber" className="hover:text-primary-600">Rehber</Link>
                     </nav>
-                    <article className="mt-4 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 leading-relaxed [&_p]:mt-3 [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_a]:text-primary-600 [&_a]:underline [&_table]:mt-4 [&_table]:w-full [&_table]:text-sm [&_th]:text-left [&_th]:py-2 [&_td]:py-2 [&_td]:border-t [&_td]:border-gray-100">
+                    <article className="mt-4 card-minimal p-6 leading-relaxed [&_p]:mt-3 [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_a]:text-primary-600 [&_a]:underline [&_table]:mt-4 [&_table]:w-full [&_table]:text-sm [&_th]:text-left [&_th]:py-2 [&_td]:py-2 [&_td]:border-t [&_td]:border-gray-100">
                         <h1 className="text-2xl font-bold">{title}</h1>
                         {children}
                     </article>
-                    <div className="mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div className="mt-6 card-minimal p-6">
                         <h2 className="font-semibold">Diğer rehber yazıları</h2>
                         <ul className="mt-2 text-sm">
                             {articles.filter(a => a.slug !== slug).map(a => (

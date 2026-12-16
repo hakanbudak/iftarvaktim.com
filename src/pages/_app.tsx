@@ -1,6 +1,10 @@
 import '../styles/globals.css';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
+import { Literata } from 'next/font/google';
+
+// Başlıklar, saatler ve ayet meali için serifli yazı; gövde metni sistem yazısında kalır
+const literata = Literata({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-serif' });
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -19,7 +23,9 @@ export default function App({ Component, pageProps }: AppProps) {
               }}
           />
         </Head>
-        <Component {...pageProps} />
+        <div className={literata.variable}>
+          <Component {...pageProps} />
+        </div>
       </>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
+import PrayerIcon from "@/components/icon/PrayerIcon";
 import IconLocation from "@/components/icon/IconLocation";
 import MonthlyPrayerTimes from "./monthlyPrayerTimes";
 import SimpleCard from '@/components/layout/SimpleCard';
@@ -54,7 +55,8 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
     const { permission, requestPermission } = useNotifications(iftarData);
     const { isPlaying, stopAdhan } = useAdhan(iftarData);
 
-    const [countdown, setCountdown] = useState<string>('');
+    // Kalan saniye ve çubuğun doluluk oranı; tarayıcıda ilk hesaplanana kadar boş
+    const [tick, setTick] = useState<{ left: number; progress: number } | null>(null);
     const [targetLabel, setTargetLabel] = useState<string>('İFTARA KALAN SÜRE');
     const [greeting, setGreeting] = useState<string>('');
 
@@ -137,6 +139,8 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
             const sahurDate = parseTime(iftarData.sahurTime);
 
             let targetDate = iftarDate;
+            // Çubuğun başladığı an: iftara sayarken imsak, sahura sayarken önceki iftar
+            let startDate = sahurDate;
             let label = 'İFTARA KALAN SÜRE';
             let nextGreeting = '';
 
@@ -144,6 +148,8 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
 
             if (now < sahurDate) {
                 targetDate = sahurDate;
+                // shortcut: dünün iftar saati sayfada yok; bugünkünden bir gün geri alınır (1-2 dakika fark, yalnızca çubuğu etkiler)
+                startDate = new Date(iftarDate.getTime() - 86400000);
                 label = 'SAHURA KALAN SÜRE';
                 nextGreeting = 'Hayırlı Sahurlar, Bereketli Olsun';
             }
@@ -162,6 +168,7 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
                 const tomorrowSahurDate = parseTime(tomorrowSahur ?? iftarData.sahurTime);
                 tomorrowSahurDate.setDate(tomorrowSahurDate.getDate() + 1);
                 targetDate = tomorrowSahurDate;
+                startDate = iftarDate;
 
                 label = 'SAHURA KALAN SÜRE';
                 nextGreeting = 'Allah Kabul Etsin, Hayırlı İftarlar';
@@ -174,16 +181,12 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
             setTargetLabel(label);
             setGreeting(nextGreeting);
 
-            const difference = targetDate.getTime() - now.getTime();
-
-            if (difference > 0) {
-                const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((difference / 1000 / 60) % 60);
-                const seconds = Math.floor((difference / 1000) % 60);
-                setCountdown(`${hours} saat ${minutes} dakika ${seconds} saniye`);
-            } else {
-                setCountdown('Vakit Geldi...');
-            }
+            const difference = Math.max(0, targetDate.getTime() - now.getTime());
+            const span = targetDate.getTime() - startDate.getTime();
+            setTick({
+                left: Math.ceil(difference / 1000),
+                progress: Math.min(1, Math.max(0, (now.getTime() - startDate.getTime()) / span)),
+            });
         };
 
         updateCountdown();
@@ -191,50 +194,30 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
         return () => clearInterval(timer);
     }, [iftarData, tomorrowSahur]);
 
+    const toIftar = targetLabel === 'İFTARA KALAN SÜRE';
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const clock = tick ? `${pad(Math.floor(tick.left / 3600))}:${pad(Math.floor(tick.left / 60) % 60)}:${pad(tick.left % 60)}` : '--:--:--';
+    // Kutu yalnızca iki renk: iftara sayarken yeşil, sahura sayarken lacivert
+    const box = toIftar
+        ? { bg: 'linear-gradient(160deg,#0B7A5B 0%,#065F46 55%,#04402F 100%)', shadow: '#04402F', title: '#BBF7D0', sub: '#E3F5EC', halo: 'rgba(167,243,208,.42)', dot: '#FCD34D', active: 'bg-[#065F46]' }
+        : { bg: 'linear-gradient(160deg,#16265A 0%,#0E1A40 55%,#070D24 100%)', shadow: '#070D24', title: '#E0E7FF', sub: '#C9D1EE', halo: 'rgba(165,180,252,.38)', dot: '#EEF2FF', active: 'bg-night' };
+    const percent = (tick?.progress ?? 0) * 100;
+    const nextSahur = tick && new Date().getHours() < 12 ? iftarData?.sahurTime : tomorrowSahur ?? iftarData?.sahurTime;
+
     return (
-        <div className="w-full mx-auto space-y-8 animate-fade-in max-w-4xl">
+        <div className="w-full mx-auto space-y-3 lg:space-y-6 animate-fade-in max-w-6xl">
             {iftarData ? (
-                <SimpleCard className="relative overflow-visible text-center !p-10 border-t-8 border-primary-500">
-                    <div className="flex flex-col items-center z-10 relative">
-                        {/* Greeting & Ramadan Progress */}
-                        <div className="w-full flex justify-between items-center mb-6 px-2 text-sm text-primary-600 font-medium flex-nowrap gap-2">
-                            <div className="flex items-center gap-1 min-w-0">
-                                <span className="flex-shrink-0">🌙</span>
-                                <span className="truncate">{ramadanDay ? `Ramazan'ın ${ramadanDay}. Günü` : hijri[today] || 'Ramazan Bekleniyor'}</span>
-                            </div>
-                            <div className="flex items-center gap-2 flex-shrink-0">
-                                {isPlaying && (
-                                    <button
-                                        onClick={stopAdhan}
-                                        className="flex items-center gap-2 bg-green-600 animate-pulse hover:bg-green-700 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-full shadow-lg transition-all text-sm font-medium focus:outline-none"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                                            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 0 0 1.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06ZM18.584 5.106a.75.75 0 0 1 1.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 0 1-1.06-1.06 8.25 8.25 0 0 0 0-11.668.75.75 0 0 1 0-1.06Z" />
-                                            <path d="M15.932 7.757a.75.75 0 0 1 1.061 0 6 6 0 0 1 0 8.486.75.75 0 0 1-1.06-1.061 4.5 4.5 0 0 0 0-6.364.75.75 0 0 1 0-1.06Z" />
-                                        </svg>
-                                        <span className="hidden sm:inline">Ezan Okunuyor...</span>
-                                    </button>
-                                )}
-
-                                {targetLabel === 'SAHURA KALAN SÜRE' && (
-                                    <SahurAlarmButton sahurTime={iftarData.sahurTime} />
-                                )}
-
-                                <NotificationButton permission={permission} onRequestPermission={requestPermission} />
-                                <PwaInstallButton />
-                            </div>
-                        </div>
-
-                        <div className="italic opacity-80 mb-4">{greeting}</div>
-
-                        <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+                <>
+                    <div>
+                        <div className="flex flex-wrap items-center justify-center gap-2">
+                            <div className="flex flex-wrap items-center justify-center gap-2">
                             <div className="relative" ref={cityDropdownRef}>
                                 <button
                                     onClick={() => setIsCityDropdownOpen(!isCityDropdownOpen)}
-                                    className="flex items-center gap-2 text-gray-600 bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-full transition-all cursor-pointer border border-transparent hover:border-gray-200"
+                                    className="flex items-center gap-2 text-ink bg-ivory hover:bg-[#EFE5D2] px-4 min-h-[46px] rounded-full transition-colors cursor-pointer border border-brass/50"
                                 >
                                     <IconLocation className="w-4 h-4 text-primary-500" />
-                                    <span className="text-lg font-bold tracking-tight">{city || 'Seçiniz'}</span>
+                                    <span className="text-lg font-semibold tracking-tight">{city || 'Seçiniz'}</span>
                                     <svg
                                         className={`h-3 w-3 opacity-50 transition-transform ${isCityDropdownOpen ? 'rotate-180' : ''}`}
                                         xmlns="http://www.w3.org/2000/svg"
@@ -285,9 +268,9 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
                                 <div className="relative" ref={districtDropdownRef}>
                                     <button
                                         onClick={() => setIsDistrictDropdownOpen(!isDistrictDropdownOpen)}
-                                        className="flex items-center gap-2 text-gray-600 bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-full transition-all cursor-pointer border border-transparent hover:border-gray-200"
+                                        className="flex items-center gap-2 text-ink bg-ivory hover:bg-[#EFE5D2] px-4 min-h-[46px] rounded-full transition-colors cursor-pointer border border-brass/50"
                                     >
-                                        <span className="text-lg font-bold tracking-tight">{district || 'İlçe Seç'}</span>
+                                        <span className="text-lg font-semibold tracking-tight">{district || 'İlçe Seç'}</span>
                                         <svg
                                             className={`h-3 w-3 opacity-50 transition-transform ${isDistrictDropdownOpen ? 'rotate-180' : ''}`}
                                             xmlns="http://www.w3.org/2000/svg"
@@ -335,51 +318,96 @@ const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Prop
                                     )}
                                 </div>
                             )}
-                        </div>
-
-                        <div className="text-gray-500 text-lg mb-10 font-medium">{iftarData.today}</div>
-
-                        <div className="mb-12 w-full px-2">
-                            <div className="text-3xl sm:text-6xl font-bold text-gray-800 mb-2 tabular-nums tracking-tight leading-tight">
-                                {countdown}
                             </div>
-                            <p className="text-center text-primary-600 font-semibold uppercase tracking-widest text-sm sm:text-lg">{targetLabel}</p>
                         </div>
+                        <p className="mt-2 px-1 text-center text-sm lg:text-[15px] text-muted">
+                            {iftarData.today} · {ramadanDay ? `Ramazan'ın ${ramadanDay}. günü` : hijri[today] || 'Ramazan bekleniyor'}
+                            {greeting && <span className="hidden sm:inline"> · {greeting}</span>}
+                        </p>
+                    </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-4 w-full">
+                    <div className="grid lg:grid-cols-12 gap-3 lg:gap-6">
+                        <section
+                            className="relative overflow-hidden lg:col-span-8 rounded-[30px] lg:rounded-[40px] px-[18px] py-5 lg:px-12 lg:py-9 text-center text-white"
+                            style={{ background: box.bg, boxShadow: `0 18px 40px -18px ${box.shadow}` }}
+                        >
+                            <div aria-hidden="true" className="girih absolute inset-0" />
+                            <div aria-hidden="true" className="absolute inset-[7px] lg:inset-[10px] rounded-[23px] lg:rounded-[30px] border border-[#E6CF98]/40" />
+                            <div aria-hidden="true" className="absolute -top-[30%] -right-[18%] w-2/3 aspect-square rounded-full blur-xl"
+                                style={{ background: `radial-gradient(circle, ${box.halo} 0%, transparent 65%)` }} />
+                            {!toIftar && (
+                                <div aria-hidden="true">
+                                    {[[8, 14], [17, 62], [26, 30], [34, 84], [12, 46], [58, 8], [70, 22], [44, 92], [80, 12], [88, 40], [22, 6], [64, 94]].map(([top, left], i) => (
+                                        <span key={i} className="absolute rounded-full bg-white" style={{ top: `${top}%`, left: `${left}%`, width: 1 + (i % 2), height: 1 + (i % 2), opacity: 0.3 + (i % 4) * 0.2 }} />
+                                    ))}
+                                </div>
+                            )}
+                            <div className="relative">
+                                <PrayerIcon index={toIftar ? 4 : 0} className="mx-auto w-10 h-10 lg:w-[60px] lg:h-[60px]" />
+                                <p className="mt-1 text-[34px] lg:text-[64px] font-extrabold tracking-[0.06em] leading-none" style={{ color: box.title }}>
+                                    {toIftar ? 'İFTARA' : 'SAHURA'}
+                                </p>
+                                <p className="mt-1 text-base lg:text-xl font-medium" style={{ color: box.sub }}>kalan süre</p>
+                                <p role="timer" aria-label={targetLabel} className="mt-1 text-[clamp(48px,17vw,66px)] lg:text-[140px] font-semibold tabular-nums tracking-[-0.035em] leading-none">
+                                    {clock}
+                                </p>
+                                <div aria-hidden="true" className="relative mt-4 lg:mt-6 h-3 rounded-full bg-white/20">
+                                    <div className="h-full rounded-full bg-white transition-[width] duration-1000 ease-linear motion-reduce:transition-none" style={{ width: `${percent}%` }} />
+                                    <span className="absolute top-1/2 w-6 h-6 -mt-3 -ml-3 rounded-full transition-[left] duration-1000 ease-linear motion-reduce:transition-none"
+                                        style={{ left: `clamp(12px, ${percent}%, calc(100% - 12px))`, background: box.dot, boxShadow: `0 0 0 6px ${box.halo}` }} />
+                                </div>
+                                <div className="mt-3 flex justify-between text-[15px] lg:text-[17px] font-semibold" style={{ color: box.sub }}>
+                                    <span>{toIftar ? `İmsak ${iftarData.sahurTime}` : `İftar ${iftarData.iftarTime}`}</span>
+                                    <span className="text-white">{toIftar ? `İftar ${iftarData.iftarTime}` : `İmsak ${nextSahur}`}</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Telefonda basılı imsakiye satırı gibi tek sıra, masaüstünde noktalı çizgili liste */}
+                        <ul className="card-minimal lg:col-span-4 px-2 py-3 lg:p-3 grid grid-cols-6 lg:grid-cols-1 lg:content-between">
                             {iftarData.times.map((time: string, index: number) => {
                                 const labels = ["İmsak", "Güneş", "Öğle", "İkindi", "İftar", "Yatsı"];
-                                const isSahur = index === 0;
-                                const isIftar = index === 4;
-                                const isSahurActive = targetLabel === 'SAHURA KALAN SÜRE' && isSahur;
-                                const isIftarActive = targetLabel === 'İFTARA KALAN SÜRE' && isIftar;
-                                const isActive = isSahurActive || isIftarActive;
-
+                                const isActive = toIftar ? index === 4 : index === 0;
                                 return (
-                                    <div key={index}
-                                        className={`p-3 sm:p-4 rounded-lg flex flex-col items-center justify-center transition-all
-                                        ${isActive ? 'bg-primary-500 text-white shadow-md transform scale-105' : 'bg-gray-50 text-gray-700 hover:bg-gray-100'}`}>
-                                        <div className={`text-lg font-bold mb-1 ${isActive ? 'text-white' : 'text-gray-900'}`}>
-                                            {time}
-                                        </div>
-                                        <div className={`text-[10px] sm:text-xs uppercase tracking-wider font-medium ${isActive ? 'text-white/90' : 'text-gray-500'}`}>
+                                    <li key={index}
+                                        className={`flex flex-col lg:flex-row items-center lg:justify-between gap-0.5 lg:gap-3 py-1.5 lg:px-4 lg:min-h-[46px]
+                                        ${isActive
+                                            ? `${box.active} text-[#F6EEDC] rounded-t-full rounded-b-xl lg:rounded-xl pt-3 lg:pt-1.5 shadow-[inset_0_0_0_1px_rgba(230,207,152,.45)]`
+                                            : `text-ink ${index ? 'border-l lg:border-l-0 lg:border-t lg:border-dotted border-brass/30' : ''}`}`}>
+                                        <span className={`flex items-center gap-3 text-[11px] lg:text-[19px] font-semibold lg:font-normal uppercase lg:normal-case tracking-[0.08em] lg:tracking-normal lg:font-serif ${isActive ? 'text-[#E6CF98]' : 'text-muted lg:text-ink'}`}>
+                                            <PrayerIcon index={index} className="hidden lg:block w-5 h-5 text-brass" />
                                             {labels[index]}
-                                        </div>
-                                    </div>
+                                        </span>
+                                        <span className={`font-serif tabular-nums lining-nums ${isActive ? 'text-[19px] lg:text-2xl font-bold' : 'text-lg lg:text-[22px] font-semibold'}`}>{time}</span>
+                                    </li>
                                 )
                             })}
-                        </div>
-
-                        <div className="mt-4 sm:mt-6 px-2">
-                            <p className="text-[10px] sm:text-xs text-gray-400 text-center leading-relaxed flex items-center justify-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="hidden sm:block w-4 h-4 text-primary-400">
-                                    <path fillRule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clipRule="evenodd" />
-                                </svg>
-                                <span>Vakitler Diyanet İşleri Başkanlığı&apos;nın yayımladığı vakitlerdir</span>
-                            </p>
-                        </div>
+                        </ul>
                     </div>
-                </SimpleCard>
+
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                                {isPlaying && (
+                                    <button
+                                        onClick={stopAdhan}
+                                        className="flex items-center gap-2 bg-green-600 animate-pulse hover:bg-green-700 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-full shadow-lg transition-all text-sm font-medium focus:outline-none"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                                            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 0 0 1.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06ZM18.584 5.106a.75.75 0 0 1 1.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 0 1-1.06-1.06 8.25 8.25 0 0 0 0-11.668.75.75 0 0 1 0-1.06Z" />
+                                            <path d="M15.932 7.757a.75.75 0 0 1 1.061 0 6 6 0 0 1 0 8.486.75.75 0 0 1-1.06-1.061 4.5 4.5 0 0 0 0-6.364.75.75 0 0 1 0-1.06Z" />
+                                        </svg>
+                                        <span className="hidden sm:inline">Ezan Okunuyor...</span>
+                                    </button>
+                                )}
+
+                                {targetLabel === 'SAHURA KALAN SÜRE' && (
+                                    <SahurAlarmButton sahurTime={iftarData.sahurTime} />
+                                )}
+
+                                <NotificationButton permission={permission} onRequestPermission={requestPermission} />
+                                <PwaInstallButton />
+                    </div>
+                    <p className="px-1 text-center text-xs text-muted">Vakitler Diyanet İşleri Başkanlığı&apos;nın yayımladığı vakitlerdir.</p>
+                </>
             ) : (
                 <SimpleCard className="flex items-center justify-center min-h-[300px]">
                     <span className="text-primary-600 font-medium">Bugünün vakitleri bulunamadı, lütfen sayfayı yenileyin.</span>

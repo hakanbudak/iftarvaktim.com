@@ -44,21 +44,13 @@ const MonthlyPrayerTimes = ({ monthlyTimes, dates }: Props) => {
 
     return (
         <div className="w-full">
-            {/* Header */}
-            <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white">
-                        <path fillRule="evenodd" d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z" clipRule="evenodd" />
-                    </svg>
-                </div>
-                <div>
-                    <h3 className="text-xl font-bold text-gray-800">Aylık İmsakiye</h3>
-                    <p className="text-sm text-gray-400">{monthlyTimes.length} günlük namaz vakitleri</p>
-                </div>
+            <div className="mb-5 text-center">
+                <h2 className="font-serif text-[25px] lg:text-3xl font-semibold text-ink">Aylık İmsakiye</h2>
+                <p className="mt-1 text-sm text-muted">{monthlyTimes.length} günlük namaz vakitleri</p>
             </div>
 
             {/* Table Container */}
-            <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+            <div className="overflow-hidden rounded-[10px] border border-brass/40 bg-ivory">
                 <div
                     className="overflow-x-auto max-h-[550px] overflow-y-auto"
                     style={{
@@ -74,12 +66,12 @@ const MonthlyPrayerTimes = ({ monthlyTimes, dates }: Props) => {
                     <table className="min-w-full">
                         {/* Table Header */}
                         <thead className="sticky top-0 z-20">
-                            <tr className="bg-gray-50 border-b border-gray-100">
+                            <tr className="bg-primary-600">
                                 {headers.map((header, idx) => (
                                     <th
                                         key={header}
-                                        className={`px-4 py-3 text-xs font-semibold uppercase tracking-wider text-left text-gray-500
-                                            ${idx === 0 ? 'sticky left-0 bg-gray-50 z-30' : ''}
+                                        className={`px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-left text-[#F6EEDC]
+                                            ${idx === 0 ? 'sticky left-0 bg-primary-600 z-30' : ''}
                                         `}
                                     >
                                         {header}
@@ -98,20 +90,15 @@ const MonthlyPrayerTimes = ({ monthlyTimes, dates }: Props) => {
                                     return (
                                         <tr
                                             key={index}
-                                            className={`border-b border-gray-50 transition-colors duration-150
-                                                ${isToday
-                                                    ? 'bg-primary-100'
-                                                    : 'hover:bg-gray-50/50'
-                                                }
-                                            `}
+                                            className={isToday ? 'bg-[#E3ECE0]' : index % 2 ? 'bg-[#EFE5D2]' : 'bg-ivory'}
                                         >
                                             {/* Tarih Kolonu */}
-                                            <td className={`px-4 py-3 text-sm whitespace-nowrap sticky left-0 z-10 ${isToday ? 'bg-primary-100' : 'bg-white'}`}>
+                                            <td className={`px-4 py-3 text-sm whitespace-nowrap sticky left-0 z-10 ${isToday ? 'bg-[#E3ECE0] border-l-[3px] border-primary-600' : index % 2 ? 'bg-[#EFE5D2]' : 'bg-ivory'}`}>
                                                 <div>
-                                                    <span className={`font-semibold ${isToday ? 'text-primary-700' : 'text-gray-800'}`}>
+                                                    <span className={`font-serif font-semibold ${isToday ? 'text-primary-600' : 'text-ink'}`}>
                                                         {sortedData.dates[index]}
                                                     </span>
-                                                    <span className={`ml-2 text-xs ${isToday ? 'text-primary-600' : 'text-gray-400'}`}>
+                                                    <span className={`ml-2 text-xs ${isToday ? 'text-primary-600' : 'text-muted'}`}>
                                                         {dayName}
                                                     </span>
                                                 </div>
@@ -125,10 +112,10 @@ const MonthlyPrayerTimes = ({ monthlyTimes, dates }: Props) => {
                                                 return (
                                                     <td
                                                         key={idx}
-                                                        className={`px-4 py-3 text-sm whitespace-nowrap tabular-nums ${isToday ? 'bg-primary-100' : ''}`}
+                                                        className="px-4 py-3 font-serif text-[17px] whitespace-nowrap tabular-nums lining-nums"
                                                     >
                                                         <span className={`
-                                                            ${isToday ? 'text-primary-700' : 'text-gray-600'}
+                                                            ${isToday ? 'text-primary-600' : 'text-ink'}
                                                             ${(isIftar || isSahur) ? 'font-semibold' : ''}
                                                         `}>
                                                             {time}

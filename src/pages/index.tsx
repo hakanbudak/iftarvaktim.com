@@ -62,7 +62,7 @@ export default function Home({ days, hijri }: PageData) {
 
           <CityLinks />
 
-          <div className="max-w-4xl mx-auto mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div className="max-w-4xl mx-auto mt-8 card-minimal p-6">
             <h2 className="text-lg font-bold text-gray-800 mb-2"><Link href="/rehber">Ramazan Rehberi</Link></h2>
             {articles.map(a => (
               <Link key={a.slug} href={`/rehber/${a.slug}`} className="block text-sm text-primary-600 hover:text-primary-800 py-1">
