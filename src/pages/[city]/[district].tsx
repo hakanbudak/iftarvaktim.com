@@ -7,6 +7,7 @@ import { turkeyLocations } from '@/data/turkeyLocations';
 import Link from 'next/link';
 import { getPageData, PageData } from '@/lib/diyanet';
 import { SEASON_YEAR } from '@/config';
+import CityLinks from '@/components/content/CityLinks';
 import LocationFaq, { todayLine } from '@/components/content/LocationFaq';
 
 interface DistrictPageProps extends PageData {
@@ -17,7 +18,7 @@ interface DistrictPageProps extends PageData {
     siblings: { name: string; slug: string }[];
 }
 
-const DistrictPage = ({ city, district, citySlug, districtSlug, siblings, days, hijri }: DistrictPageProps) => {
+const DistrictPage = ({ city, district, citySlug, districtSlug, siblings, days, hijri, ramadan }: DistrictPageProps) => {
     const title = `${district} İftar Vakti ${SEASON_YEAR} - ${city} İftar ve Sahur Saatleri | İftarVaktim`;
     const description = `${city} ${district} iftar vakti: ${todayLine(days)}Sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. ${district} bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı.`;
     const canonicalUrl = `https://www.iftarvaktim.com/${citySlug}/${districtSlug}`;
@@ -99,6 +100,13 @@ const DistrictPage = ({ city, district, citySlug, districtSlug, siblings, days, 
                 <div className="relative z-10 w-full max-w-7xl px-4">
                     <CurrentTimeAndIftarCountdown city={city} district={district} days={days} hijri={hijri} />
                     <LocationFaq place={`${district}, ${city}`} days={days} />
+                    {ramadan && (
+                        <div className="max-w-4xl mx-auto mt-4 text-center">
+                            <Link href={`/imsakiye/${citySlug}/${districtSlug}`} className="text-primary-600 hover:text-primary-800 font-medium underline">
+                                {district} Ramazan İmsakiyesi
+                            </Link>
+                        </div>
+                    )}
 
                     <div className="max-w-4xl mx-auto mt-6">
                         <nav className="text-sm text-gray-500 flex items-center gap-1">
@@ -126,6 +134,7 @@ const DistrictPage = ({ city, district, citySlug, districtSlug, siblings, days, 
                             </div>
                         </div>
                     )}
+                    <CityLinks />
                 </div>
             </main>
         </>

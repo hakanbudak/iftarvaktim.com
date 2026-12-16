@@ -79,6 +79,30 @@ const generateSitemap = () => {
     });
   });
 
+  // İmsakiye sayfaları yalnızca yaklaşan Ramazan verisi varken üretilir (src/lib/diyanet.ts ile aynı kural)
+  const hijri = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/diyanet/hijri.json'), 'utf-8'));
+  const lastByYear = {};
+  const countByYear = {};
+  Object.entries(hijri).forEach(([date, label]) => {
+    const [, month, year] = label.split(' ');
+    if (month !== 'Ramazan') return;
+    lastByYear[year] = date;
+    countByYear[year] = (countByYear[year] || 0) + 1;
+  });
+  if (Object.keys(lastByYear).some(y => countByYear[y] >= 29 && lastByYear[y] >= today)) {
+    const add = suffix => urls.push(`  <url>
+    <loc>${SITE_URL}/imsakiye${suffix}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>`);
+    add('');
+    cities.forEach(city => {
+      add(`/${toSlug(city)}`);
+      (turkeyLocations[city] || []).forEach(district => add(`/${toSlug(city)}/${toSlug(district)}`));
+    });
+  }
+
   // Rehber: src/pages/rehber altındaki her dosya bir sayfadır (index -> /rehber)
   fs.readdirSync(path.join(__dirname, '../src/pages/rehber')).forEach(file => {
     const slug = file.replace(/\.tsx$/, '');

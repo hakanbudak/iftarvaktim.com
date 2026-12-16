@@ -7,6 +7,7 @@ import { turkeyLocations } from '@/data/turkeyLocations';
 import Link from 'next/link';
 import { getPageData, PageData } from '@/lib/diyanet';
 import { SEASON_YEAR } from '@/config';
+import CityLinks from '@/components/content/CityLinks';
 import LocationFaq, { todayLine } from '@/components/content/LocationFaq';
 
 interface CityPageProps extends PageData {
@@ -15,7 +16,7 @@ interface CityPageProps extends PageData {
     districts: { name: string; slug: string }[];
 }
 
-const CityPage = ({ city, citySlug, districts, days, hijri }: CityPageProps) => {
+const CityPage = ({ city, citySlug, districts, days, hijri, ramadan }: CityPageProps) => {
     const title = `${city} İftar Vakti ${SEASON_YEAR} - İftar Saati ve Sahur Saatleri | İftarVaktim`;
     const description = `${city} iftar vakti: ${todayLine(days)}Sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. ${city} bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı.`;
     const canonicalUrl = `https://www.iftarvaktim.com/${citySlug}`;
@@ -71,6 +72,13 @@ const CityPage = ({ city, citySlug, districts, days, hijri }: CityPageProps) => 
                 <div className="relative z-10 w-full max-w-7xl px-4">
                     <CurrentTimeAndIftarCountdown city={city} days={days} hijri={hijri} />
                     <LocationFaq place={city} days={days} />
+                    {ramadan && (
+                        <div className="max-w-4xl mx-auto mt-4 text-center">
+                            <Link href={`/imsakiye/${citySlug}`} className="text-primary-600 hover:text-primary-800 font-medium underline">
+                                {city} Ramazan İmsakiyesi
+                            </Link>
+                        </div>
+                    )}
 
                     {districts.length > 0 && (
                         <div className="max-w-4xl mx-auto mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -88,6 +96,7 @@ const CityPage = ({ city, citySlug, districts, days, hijri }: CityPageProps) => 
                             </div>
                         </div>
                     )}
+                    <CityLinks />
                 </div>
             </main>
         </>
