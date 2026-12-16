@@ -56,6 +56,14 @@ export default function Page({ date, imsak, gunes, aksam }: Props) {
                 bulunduğunuz yere göre değişir; nedenini <Link href="/rehber/iftar-vakti-neden-degisir">iftar vakti neden değişir</Link> yazısında
                 anlattık.
             </p>
+
+            <h2>Kaynak</h2>
+            <p>
+                İmsakin tanımı ve sabah namazı vaktiyle ilişkisi için: Din İşleri Yüksek Kurulu,{' '}
+                <a href="https://kurul.diyanet.gov.tr/tr/fetva/imsak-nedir-ne-zaman-baslar-sabah-ezani-okunmaya/0193c42d-6bd9-7cca-09f0-619d3fd2254f" rel="noopener noreferrer" target="_blank">
+                    &quot;İmsak nedir, ne zaman başlar?&quot;
+                </a> fetvası.
+            </p>
         </Article>
     );
 }

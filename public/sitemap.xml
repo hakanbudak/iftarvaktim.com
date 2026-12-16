@@ -6331,6 +6331,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.iftarvaktim.com/rehber/iftar-duasi</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.iftarvaktim.com/rehber/iftar-vakti-neden-degisir</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -6356,6 +6362,18 @@
   </url>
   <url>
     <loc>https://www.iftarvaktim.com/rehber</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iftarvaktim.com/rehber/orucu-bozan-ve-bozmayan-durumlar</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iftarvaktim.com/rehber/temkin-vakti-nedir</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

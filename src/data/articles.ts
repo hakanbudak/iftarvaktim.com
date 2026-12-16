@@ -25,4 +25,19 @@ export const articles = [
         title: 'İmsakiye Nedir, Nasıl Okunur?',
         description: 'İmsakiye, Ramazan boyunca imsak ve iftar vakitlerini gün gün gösteren çizelgedir. Sütunların ne anlama geldiğini ve hangi saate bakmanız gerektiğini örnekle anlatıyoruz.',
     },
+    {
+        slug: 'orucu-bozan-ve-bozmayan-durumlar',
+        title: 'Orucu Bozan ve Bozmayan Durumlar',
+        description: 'Din İşleri Yüksek Kurulu fetvalarına göre orucu bozan ve bozmayan durumlar: göz damlası, iğne, astım spreyi, kan vermek, yanlışlıkla su yutmak ve diğerleri.',
+    },
+    {
+        slug: 'temkin-vakti-nedir',
+        title: 'Temkin Vakti Nedir? İftar Saatine Etkisi',
+        description: 'Temkin, namaz vakitleri hesaplanırken eklenen ya da çıkarılan birkaç dakikalık süredir. Diyanet\'in hangi vakitte kaç dakika temkin uyguladığını anlatıyoruz.',
+    },
+    {
+        slug: 'iftar-duasi',
+        title: 'İftar Duası: Okunuşu ve Anlamı',
+        description: 'İftar açarken okunan duanın Arapçası, Türkçe okunuşu ve anlamı; Diyanet yayınlarına göre Hz. Peygamber\'in iftarı nasıl açtığı.',
+    },
 ] as const;
