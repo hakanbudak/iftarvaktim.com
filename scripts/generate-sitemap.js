@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE_URL = 'https://iftarvaktim.com';
+const SITE_URL = 'https://www.iftarvaktim.com';
 
 const TR_CHAR_MAP = {
   'ç': 'c', 'Ç': 'c', 'ğ': 'g', 'Ğ': 'g',

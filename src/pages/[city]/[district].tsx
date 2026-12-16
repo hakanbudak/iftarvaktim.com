@@ -4,18 +4,21 @@ import { GetStaticProps, GetStaticPaths } from 'next';
 import CurrentTimeAndIftarCountdown from '@/components/time/currentTime';
 import { getAllCityDistrictPairs, getCityFromSlug, getDistrictFromSlug } from '@/utils/slugify';
 import Link from 'next/link';
+import { getPageData, PageData } from '@/lib/diyanet';
+import { SEASON_YEAR } from '@/config';
+import LocationFaq, { todayLine } from '@/components/content/LocationFaq';
 
-interface DistrictPageProps {
+interface DistrictPageProps extends PageData {
     city: string;
     district: string;
     citySlug: string;
     districtSlug: string;
 }
 
-const DistrictPage = ({ city, district, citySlug }: DistrictPageProps) => {
-    const title = `${district}, ${city} İftar Vakti 2026 - Sahur Saatleri | İftarVaktim`;
-    const description = `${city} ${district} için güncel iftar vakti, sahur saatleri ve Ramazan imsakiyesi 2026. ${district} bugün iftara ne kadar kaldı? Diyanet uyumlu namaz vakitleri.`;
-    const canonicalUrl = `https://iftarvaktim.com/${citySlug}/${district.toLowerCase()}`;
+const DistrictPage = ({ city, district, citySlug, districtSlug, days, hijri }: DistrictPageProps) => {
+    const title = `${district}, ${city} İftar Vakti ${SEASON_YEAR} - Sahur Saatleri | İftarVaktim`;
+    const description = `${city} ${district} iftar vakti: ${todayLine(days)}Sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. ${district} bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı.`;
+    const canonicalUrl = `https://www.iftarvaktim.com/${citySlug}/${districtSlug}`;
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -26,7 +29,7 @@ const DistrictPage = ({ city, district, citySlug }: DistrictPageProps) => {
         isPartOf: {
             '@type': 'WebSite',
             name: 'İftarVaktim',
-            url: 'https://iftarvaktim.com'
+            url: 'https://www.iftarvaktim.com'
         },
         about: {
             '@type': 'AdministrativeArea',
@@ -47,13 +50,13 @@ const DistrictPage = ({ city, district, citySlug }: DistrictPageProps) => {
                     '@type': 'ListItem',
                     position: 1,
                     name: 'Ana Sayfa',
-                    item: 'https://iftarvaktim.com'
+                    item: 'https://www.iftarvaktim.com'
                 },
                 {
                     '@type': 'ListItem',
                     position: 2,
                     name: `${city} İftar Vakti`,
-                    item: `https://iftarvaktim.com/${citySlug}`
+                    item: `https://www.iftarvaktim.com/${citySlug}`
                 },
                 {
                     '@type': 'ListItem',
@@ -82,7 +85,7 @@ const DistrictPage = ({ city, district, citySlug }: DistrictPageProps) => {
                 <meta name="twitter:title" content={title} />
                 <meta name="twitter:description" content={description} />
 
-                <meta name="keywords" content={`${district} iftar vakti, ${district} ${city} sahur, ${district} imsak, ${district} namaz vakitleri, ${city} ${district} imsakiye 2026`} />
+                <meta name="keywords" content={`${district} iftar vakti, ${district} ${city} sahur, ${district} imsak, ${district} namaz vakitleri, ${city} ${district} imsakiye ${SEASON_YEAR}`} />
 
                 <script
                     type="application/ld+json"
@@ -92,7 +95,8 @@ const DistrictPage = ({ city, district, citySlug }: DistrictPageProps) => {
 
             <main className="min-h-screen relative flex items-center justify-center py-10 bg-background text-gray-800">
                 <div className="relative z-10 w-full max-w-7xl px-4">
-                    <CurrentTimeAndIftarCountdown initialCity={city} initialDistrict={district} />
+                    <CurrentTimeAndIftarCountdown city={city} district={district} days={days} hijri={hijri} />
+                    <LocationFaq place={`${district}, ${city}`} days={days} />
 
                     <div className="max-w-4xl mx-auto mt-6">
                         <nav className="text-sm text-gray-500 flex items-center gap-1">
@@ -138,7 +142,9 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
             district,
             citySlug,
             districtSlug,
+            ...getPageData(citySlug, districtSlug),
         },
+        revalidate: 3600,
     };
 };
 

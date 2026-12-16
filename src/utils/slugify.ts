@@ -58,10 +58,6 @@ export const getAllCitySlugs = (): string[] => {
     return Object.keys(citySlugMap);
 };
 
-export const getAllDistrictSlugs = (citySlug: string): string[] => {
-    return Object.keys(districtSlugMap[citySlug] || {});
-};
-
 export const getAllCityDistrictPairs = (): { citySlug: string; districtSlug: string }[] => {
     const pairs: { citySlug: string; districtSlug: string }[] = [];
     Object.keys(districtSlugMap).forEach(citySlug => {

@@ -1,10 +1,22 @@
 import Head from 'next/head';
+import { GetStaticProps } from 'next';
 import CurrentTimeAndIftarCountdown from "@/components/time/currentTime";
+import { useLocationRedirect } from '@/hooks/useLocation';
+import { getPageData, PageData } from '@/lib/diyanet';
+import { SEASON_YEAR } from '@/config';
+import LocationFaq from '@/components/content/LocationFaq';
 
-export default function Home() {
-  const title = 'İftar Vakti 2026 - Sahur ve Namaz Vakitleri | İftarVaktim';
-  const description = 'Türkiye genelinde güncel iftar vakti, sahur saatleri ve Ramazan imsakiyesi 2026. Bugün iftara ne kadar kaldı? Diyanet uyumlu namaz vakitleri, şehir ve ilçe bazlı.';
-  const canonicalUrl = 'https://iftarvaktim.com';
+// Konumu bilinmeyen ziyaretçi ve arama motorları İstanbul vakitlerini görür
+export const getStaticProps: GetStaticProps = async () => ({
+  props: getPageData('istanbul'),
+  revalidate: 3600,
+});
+
+export default function Home({ days, hijri }: PageData) {
+  useLocationRedirect();
+  const title = `İftar Vakti ${SEASON_YEAR} - Sahur ve Namaz Vakitleri | İftarVaktim`;
+  const description = `Türkiye genelinde güncel iftar vakti, sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. Bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı, şehir ve ilçe bazlı.`;
+  const canonicalUrl = 'https://www.iftarvaktim.com';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -12,11 +24,6 @@ export default function Home() {
     name: 'İftarVaktim',
     url: canonicalUrl,
     description: description,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${canonicalUrl}/{search_term_string}`,
-      'query-input': 'required name=search_term_string'
-    }
   };
 
   return (
@@ -37,7 +44,7 @@ export default function Home() {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
 
-        <meta name="keywords" content="iftar vakti, sahur vakti, namaz vakitleri, imsakiye 2026, ramazan, iftar saati, iftara ne kadar kaldı" />
+        <meta name="keywords" content={`iftar vakti, sahur vakti, namaz vakitleri, imsakiye ${SEASON_YEAR}, ramazan, iftar saati, iftara ne kadar kaldı`} />
 
         <script
           type="application/ld+json"
@@ -47,7 +54,8 @@ export default function Home() {
 
       <main className="min-h-screen relative flex items-center justify-center py-10 bg-background text-gray-800">
         <div className="relative z-10 w-full max-w-7xl px-4">
-          <CurrentTimeAndIftarCountdown />
+          <CurrentTimeAndIftarCountdown city="İstanbul" days={days} hijri={hijri} />
+          <LocationFaq place="İstanbul" heading={`İftar Vakti ${SEASON_YEAR} ve Sahur Saatleri`} days={days} />
         </div>
       </main>
     </>

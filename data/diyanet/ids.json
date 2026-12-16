@@ -1,0 +1,1380 @@
+{
+ "adana": {
+  "id": 9146,
+  "districts": {
+   "aladag": 9147,
+   "ceyhan": 9148,
+   "cukurova": 9146,
+   "feke": 9149,
+   "imamoglu": 9150,
+   "karaisali": 9151,
+   "karatas": 9152,
+   "kozan": 9153,
+   "pozanti": 9154,
+   "saimbeyli": 9155,
+   "saricam": 9146,
+   "seyhan": 9146,
+   "tufanbeyli": 9156,
+   "yumurtalik": 9157,
+   "yuregir": 9146
+  }
+ },
+ "adiyaman": {
+  "id": 9158,
+  "districts": {
+   "besni": 9159,
+   "celikhan": 9160,
+   "gerger": 9161,
+   "golbasi": 9162,
+   "kahta": 9163,
+   "merkez": 9158,
+   "samsat": 9164,
+   "sincik": 9165,
+   "tut": 9166
+  }
+ },
+ "afyonkarahisar": {
+  "id": 9167,
+  "districts": {
+   "basmakci": 9168,
+   "bayat": 9169,
+   "bolvadin": 9170,
+   "cay": 9171,
+   "cobanlar": 9172,
+   "dazkiri": 9173,
+   "dinar": 9174,
+   "emirdag": 9175,
+   "evciler": 9176,
+   "hocalar": 9177,
+   "ihsaniye": 9178,
+   "iscehisar": 9179,
+   "kiziloren": 9180,
+   "merkez": 9167,
+   "sandikli": 9181,
+   "sinanpasa": 9182,
+   "sultandagi": 9184,
+   "suhut": 9183
+  }
+ },
+ "agri": {
+  "id": 9185,
+  "districts": {
+   "diyadin": 9186,
+   "dogubayazit": 9187,
+   "eleskirt": 9188,
+   "hamur": 9185,
+   "merkez": 9185,
+   "patnos": 9189,
+   "taslicay": 9190,
+   "tutak": 9191
+  }
+ },
+ "aksaray": {
+  "id": 9193,
+  "districts": {
+   "agacoren": 9192,
+   "eskil": 9194,
+   "gulagac": 9195,
+   "guzelyurt": 9196,
+   "merkez": 9193,
+   "ortakoy": 17877,
+   "sariyahsi": 9197,
+   "sultanhani": 20069
+  }
+ },
+ "amasya": {
+  "id": 9198,
+  "districts": {
+   "goynucek": 9199,
+   "gumushacikoy": 9200,
+   "hamamozu": 9201,
+   "merkez": 9198,
+   "merzifon": 9202,
+   "suluova": 9203,
+   "tasova": 9204
+  }
+ },
+ "ankara": {
+  "id": 9206,
+  "districts": {
+   "akyurt": 9205,
+   "altindag": 9206,
+   "ayas": 9207,
+   "bala": 9208,
+   "beypazari": 9209,
+   "camlidere": 9210,
+   "cankaya": 9206,
+   "cubuk": 9211,
+   "elmadag": 9212,
+   "etimesgut": 9206,
+   "evren": 9213,
+   "golbasi": 9206,
+   "gudul": 9214,
+   "haymana": 9215,
+   "kalecik": 9216,
+   "kahramankazan": 9217,
+   "kecioren": 9206,
+   "kizilcahamam": 9218,
+   "mamak": 9206,
+   "nallihan": 9219,
+   "polatli": 9220,
+   "pursaklar": 9206,
+   "sincan": 9206,
+   "sereflikochisar": 9221,
+   "yenimahalle": 9206
+  }
+ },
+ "antalya": {
+  "id": 9225,
+  "districts": {
+   "akseki": 9222,
+   "aksu": 9223,
+   "alanya": 9224,
+   "demre": 9226,
+   "dosemealti": 9225,
+   "elmali": 9227,
+   "finike": 9228,
+   "gazipasa": 9229,
+   "gundogmus": 9230,
+   "ibradi": 9231,
+   "kas": 9232,
+   "kemer": 9233,
+   "kepez": 9225,
+   "konyaalti": 9225,
+   "korkuteli": 9234,
+   "kumluca": 9235,
+   "manavgat": 9236,
+   "muratpasa": 9225,
+   "serik": 9237
+  }
+ },
+ "ardahan": {
+  "id": 9238,
+  "districts": {
+   "cildir": 9239,
+   "damal": 9240,
+   "gole": 9241,
+   "hanak": 9242,
+   "merkez": 9238,
+   "posof": 9243
+  }
+ },
+ "artvin": {
+  "id": 9246,
+  "districts": {
+   "ardanuc": 9244,
+   "arhavi": 9245,
+   "borcka": 9247,
+   "hopa": 9248,
+   "kemalpasa": 20070,
+   "merkez": 9246,
+   "murgul": 9249,
+   "savsat": 9250,
+   "yusufeli": 9251
+  }
+ },
+ "aydin": {
+  "id": 9252,
+  "districts": {
+   "bozdogan": 9253,
+   "buharkent": 9254,
+   "cine": 9255,
+   "didim": 9256,
+   "efeler": 9252,
+   "germencik": 9257,
+   "incirliova": 9258,
+   "karacasu": 9259,
+   "karpuzlu": 9260,
+   "kocarli": 9261,
+   "kosk": 9262,
+   "kusadasi": 9263,
+   "kuyucak": 9264,
+   "nazilli": 9265,
+   "soke": 9266,
+   "sultanhisar": 9267,
+   "yenipazar": 9268
+  }
+ },
+ "balikesir": {
+  "id": 9270,
+  "districts": {
+   "altieylul": 9270,
+   "ayvalik": 9269,
+   "balya": 9271,
+   "bandirma": 17917,
+   "bigadic": 9272,
+   "burhaniye": 9273,
+   "dursunbey": 9274,
+   "edremit": 9275,
+   "erdek": 17881,
+   "gomec": 9276,
+   "gonen": 9277,
+   "havran": 9278,
+   "ivrindi": 9279,
+   "karesi": 9270,
+   "kepsut": 9280,
+   "manyas": 17918,
+   "marmara": 9281,
+   "savastepe": 9282,
+   "sindirgi": 9283,
+   "susurluk": 9284
+  }
+ },
+ "bartin": {
+  "id": 9285,
+  "districts": {
+   "amasra": 9285,
+   "kurucasile": 9286,
+   "merkez": 9285,
+   "ulus": 9287
+  }
+ },
+ "batman": {
+  "id": 9288,
+  "districts": {
+   "besiri": 9289,
+   "gercus": 9290,
+   "hasankeyf": 9291,
+   "kozluk": 9292,
+   "merkez": 9288,
+   "sason": 9293
+  }
+ },
+ "bayburt": {
+  "id": 9295,
+  "districts": {
+   "aydintepe": 9294,
+   "demirozu": 9296,
+   "merkez": 9295
+  }
+ },
+ "bilecik": {
+  "id": 9297,
+  "districts": {
+   "bozuyuk": 9298,
+   "golpazari": 9299,
+   "inhisar": 9300,
+   "merkez": 9297,
+   "osmaneli": 17895,
+   "pazaryeri": 17896,
+   "sogut": 9301,
+   "yenipazar": 9302
+  }
+ },
+ "bingol": {
+  "id": 9303,
+  "districts": {
+   "adakli": 17889,
+   "genc": 9303,
+   "karliova": 9304,
+   "kigi": 9305,
+   "merkez": 9303,
+   "solhan": 9306,
+   "yayladere": 9307,
+   "yedisu": 9308
+  }
+ },
+ "bitlis": {
+  "id": 9311,
+  "districts": {
+   "adilcevaz": 9309,
+   "ahlat": 9310,
+   "guroymak": 17887,
+   "hizan": 9312,
+   "merkez": 9311,
+   "mutki": 9313,
+   "tatvan": 9314
+  }
+ },
+ "bolu": {
+  "id": 9315,
+  "districts": {
+   "dortdivan": 9316,
+   "gerede": 9317,
+   "goynuk": 9318,
+   "kibriscik": 9319,
+   "mengen": 9320,
+   "merkez": 9315,
+   "mudurnu": 9321,
+   "seben": 9322,
+   "yenicaga": 9323
+  }
+ },
+ "burdur": {
+  "id": 9327,
+  "districts": {
+   "aglasun": 9324,
+   "altinyayla": 9325,
+   "bucak": 9326,
+   "cavdir": 9328,
+   "celtikci": 9329,
+   "golhisar": 9330,
+   "karamanli": 9331,
+   "kemer": 9332,
+   "merkez": 9327,
+   "tefenni": 9333,
+   "yesilova": 9334
+  }
+ },
+ "bursa": {
+  "id": 9335,
+  "districts": {
+   "buyukorhan": 9336,
+   "gemlik": 9337,
+   "gursu": 9335,
+   "harmancik": 9338,
+   "inegol": 9339,
+   "iznik": 9340,
+   "karacabey": 9341,
+   "keles": 9342,
+   "kestel": 17893,
+   "mudanya": 9343,
+   "mustafakemalpasa": 9344,
+   "nilufer": 9335,
+   "orhaneli": 17894,
+   "orhangazi": 9345,
+   "osmangazi": 9335,
+   "yenisehir": 9346,
+   "yildirim": 9335
+  }
+ },
+ "canakkale": {
+  "id": 9352,
+  "districts": {
+   "ayvacik": 9347,
+   "bayramic": 9348,
+   "biga": 9349,
+   "bozcaada": 9350,
+   "can": 9351,
+   "eceabat": 9352,
+   "ezine": 17882,
+   "gelibolu": 9353,
+   "gokceada": 9354,
+   "lapseki": 9355,
+   "merkez": 9352,
+   "yenice": 9356
+  }
+ },
+ "cankiri": {
+  "id": 9359,
+  "districts": {
+   "atkaracalar": 9357,
+   "bayramoren": 9358,
+   "cerkes": 9360,
+   "eldivan": 9359,
+   "ilgaz": 9361,
+   "kizilirmak": 9362,
+   "korgun": 9359,
+   "kursunlu": 9363,
+   "merkez": 9359,
+   "orta": 9364,
+   "sabanozu": 9365,
+   "yaprakli": 9366
+  }
+ },
+ "corum": {
+  "id": 9370,
+  "districts": {
+   "alaca": 9367,
+   "bayat": 9368,
+   "bogazkale": 9369,
+   "dodurga": 9371,
+   "iskilip": 9372,
+   "kargi": 9373,
+   "lacin": 9374,
+   "mecitozu": 9375,
+   "merkez": 9370,
+   "oguzlar": 9376,
+   "ortakoy": 9377,
+   "osmancik": 9378,
+   "sungurlu": 9379,
+   "ugurludag": 9380
+  }
+ },
+ "denizli": {
+  "id": 9392,
+  "districts": {
+   "acipayam": 19020,
+   "babadag": 9382,
+   "baklan": 9383,
+   "bekilli": 9384,
+   "beyagac": 9385,
+   "bozkurt": 9386,
+   "buldan": 9387,
+   "cal": 9388,
+   "cameli": 9389,
+   "cardak": 9390,
+   "civril": 9391,
+   "guney": 9381,
+   "honaz": 9393,
+   "kale": 17899,
+   "merkezefendi": 9392,
+   "pamukkale": 9392,
+   "saraykoy": 9395,
+   "serinhisar": 9396,
+   "tavas": 17900
+  }
+ },
+ "diyarbakir": {
+  "id": 9402,
+  "districts": {
+   "baglar": 9402,
+   "bismil": 9397,
+   "cermik": 9398,
+   "cinar": 9399,
+   "cungus": 9400,
+   "dicle": 9401,
+   "egil": 9403,
+   "ergani": 9404,
+   "hani": 9405,
+   "hazro": 9406,
+   "kayapinar": 9402,
+   "kocakoy": 9407,
+   "kulp": 9408,
+   "lice": 9409,
+   "silvan": 9410,
+   "sur": 9402,
+   "yenisehir": 9402
+  }
+ },
+ "duzce": {
+  "id": 9414,
+  "districts": {
+   "akcakoca": 9411,
+   "cumayeri": 9413,
+   "cilimli": 9412,
+   "golyaka": 9415,
+   "gumusova": 9416,
+   "kaynasli": 9417,
+   "merkez": 9414,
+   "yigilca": 9418
+  }
+ },
+ "edirne": {
+  "id": 9419,
+  "districts": {
+   "enez": 9420,
+   "havsa": 9421,
+   "ipsala": 9422,
+   "kesan": 9423,
+   "lalapasa": 9424,
+   "meric": 9425,
+   "merkez": 9419,
+   "suloglu": 9426,
+   "uzunkopru": 9427
+  }
+ },
+ "elazig": {
+  "id": 9432,
+  "districts": {
+   "agin": 9428,
+   "alacakaya": 9429,
+   "aricak": 9430,
+   "baskil": 9431,
+   "karakocan": 9433,
+   "keban": 9434,
+   "kovancilar": 9435,
+   "maden": 9436,
+   "merkez": 9432,
+   "palu": 9437,
+   "sivrice": 9438
+  }
+ },
+ "erzincan": {
+  "id": 9440,
+  "districts": {
+   "cayirli": 9439,
+   "ilic": 9441,
+   "kemah": 9442,
+   "kemaliye": 9443,
+   "merkez": 9440,
+   "otlukbeli": 9444,
+   "refahiye": 9445,
+   "tercan": 9446,
+   "uzumlu": 9447
+  }
+ },
+ "erzurum": {
+  "id": 9451,
+  "districts": {
+   "askale": 9448,
+   "aziziye": 9449,
+   "cat": 9450,
+   "hinis": 9452,
+   "horasan": 9453,
+   "ispir": 9454,
+   "karacoban": 9455,
+   "karayazi": 9456,
+   "koprukoy": 9457,
+   "narman": 9458,
+   "oltu": 9459,
+   "olur": 9460,
+   "palandoken": 9451,
+   "pasinler": 9461,
+   "pazaryolu": 9462,
+   "senkaya": 9463,
+   "tekman": 9464,
+   "tortum": 9465,
+   "uzundere": 9466,
+   "yakutiye": 9451
+  }
+ },
+ "eskisehir": {
+  "id": 9470,
+  "districts": {
+   "alpu": 9467,
+   "beylikova": 9468,
+   "cifteler": 9469,
+   "gunyuzu": 9471,
+   "han": 9472,
+   "inonu": 9473,
+   "mahmudiye": 9474,
+   "mihalgazi": 33292,
+   "mihaliccik": 9475,
+   "odunpazari": 9470,
+   "saricakaya": 17919,
+   "seyitgazi": 9476,
+   "sivrihisar": 9477,
+   "tepebasi": 9470
+  }
+ },
+ "gaziantep": {
+  "id": 9479,
+  "districts": {
+   "araban": 9478,
+   "islahiye": 9480,
+   "karkamis": 9481,
+   "nizip": 9482,
+   "nurdagi": 9483,
+   "oguzeli": 9484,
+   "sahinbey": 9479,
+   "sehitkamil": 9479,
+   "yavuzeli": 9485
+  }
+ },
+ "giresun": {
+  "id": 9494,
+  "districts": {
+   "alucra": 9486,
+   "bulancak": 9487,
+   "camoluk": 9488,
+   "canakci": 9489,
+   "dereli": 9490,
+   "dogankent": 9491,
+   "espiye": 9492,
+   "eynesil": 9493,
+   "gorele": 9495,
+   "guce": 9496,
+   "kesap": 9497,
+   "merkez": 9494,
+   "piraziz": 9498,
+   "sebinkarahisar": 16706,
+   "tirebolu": 9499,
+   "yaglidere": 9500
+  }
+ },
+ "gumushane": {
+  "id": 9501,
+  "districts": {
+   "kelkit": 16746,
+   "kose": 9502,
+   "kurtun": 9503,
+   "merkez": 9501,
+   "siran": 9504,
+   "torul": 9505
+  }
+ },
+ "hakkari": {
+  "id": 9507,
+  "districts": {
+   "cukurca": 9506,
+   "derecik": 20067,
+   "merkez": 9507,
+   "semdinli": 9508,
+   "yuksekova": 9509
+  }
+ },
+ "hatay": {
+  "id": 20089,
+  "districts": {
+   "altinozu": 9510,
+   "antakya": 20089,
+   "arsuz": 9515,
+   "belen": 9511,
+   "defne": 20089,
+   "dortyol": 9512,
+   "erzin": 9513,
+   "hassa": 9514,
+   "iskenderun": 9516,
+   "kirikhan": 9517,
+   "kumlu": 9518,
+   "payas": 17810,
+   "reyhanli": 9519,
+   "samandag": 9520,
+   "yayladagi": 16730
+  }
+ },
+ "igdir": {
+  "id": 9522,
+  "districts": {
+   "aralik": 9521,
+   "karakoyunlu": 9523,
+   "merkez": 9522,
+   "tuzluca": 9524
+  }
+ },
+ "isparta": {
+  "id": 9528,
+  "districts": {
+   "aksu": 9525,
+   "atabey": 17891,
+   "egirdir": 9526,
+   "gelendost": 9527,
+   "gonen": 17892,
+   "keciborlu": 9529,
+   "merkez": 9528,
+   "senirkent": 17816,
+   "sutculer": 9531,
+   "sarkikaraagac": 9530,
+   "uluborlu": 9532,
+   "yalvac": 9533,
+   "yenisarbademli": 9534
+  }
+ },
+ "istanbul": {
+  "id": 9541,
+  "districts": {
+   "adalar": 9541,
+   "arnavutkoy": 9535,
+   "atasehir": 9541,
+   "avcilar": 17865,
+   "bagcilar": 9541,
+   "bahcelievler": 9541,
+   "bakirkoy": 9541,
+   "basaksehir": 17866,
+   "bayrampasa": 9541,
+   "besiktas": 9541,
+   "beykoz": 9541,
+   "beylikduzu": 9536,
+   "beyoglu": 9541,
+   "buyukcekmece": 9537,
+   "catalca": 9538,
+   "cekmekoy": 9539,
+   "esenler": 9541,
+   "esenyurt": 9540,
+   "eyupsultan": 9541,
+   "fatih": 9541,
+   "gaziosmanpasa": 9541,
+   "gungoren": 9541,
+   "kadikoy": 9541,
+   "kagithane": 9541,
+   "kartal": 9542,
+   "kucukcekmece": 9543,
+   "maltepe": 9544,
+   "pendik": 9545,
+   "sancaktepe": 9546,
+   "sariyer": 9541,
+   "silivri": 9548,
+   "sultanbeyli": 9549,
+   "sultangazi": 9550,
+   "sile": 9547,
+   "sisli": 9541,
+   "tuzla": 9551,
+   "umraniye": 9541,
+   "uskudar": 9541,
+   "zeytinburnu": 9541
+  }
+ },
+ "izmir": {
+  "id": 9560,
+  "districts": {
+   "aliaga": 9552,
+   "balcova": 9560,
+   "bayindir": 9553,
+   "bayrakli": 9560,
+   "bergama": 9554,
+   "beydag": 9555,
+   "bornova": 9560,
+   "buca": 9560,
+   "cesme": 9556,
+   "cigli": 9560,
+   "dikili": 9557,
+   "foca": 9558,
+   "gaziemir": 9560,
+   "guzelbahce": 9559,
+   "karabaglar": 9560,
+   "karaburun": 9561,
+   "karsiyaka": 9560,
+   "kemalpasa": 9562,
+   "kinik": 9563,
+   "kiraz": 9564,
+   "konak": 9560,
+   "menderes": 17868,
+   "menemen": 17869,
+   "narlidere": 9560,
+   "odemis": 9565,
+   "seferihisar": 9566,
+   "selcuk": 9567,
+   "tire": 9568,
+   "torbali": 9569,
+   "urla": 9570
+  }
+ },
+ "kahramanmaras": {
+  "id": 9577,
+  "districts": {
+   "afsin": 9571,
+   "andirin": 9572,
+   "caglayancerit": 9573,
+   "dulkadiroglu": 9577,
+   "ekinozu": 9574,
+   "elbistan": 9575,
+   "goksun": 9576,
+   "nurhak": 9578,
+   "onikisubat": 9577,
+   "pazarcik": 9579,
+   "turkoglu": 17908
+  }
+ },
+ "karabuk": {
+  "id": 9581,
+  "districts": {
+   "eflani": 9580,
+   "eskipazar": 17890,
+   "merkez": 9581,
+   "ovacik": 9582,
+   "safranbolu": 9581,
+   "yenice": 9583
+  }
+ },
+ "karaman": {
+  "id": 9587,
+  "districts": {
+   "ayranci": 9584,
+   "basyayla": 9585,
+   "ermenek": 9586,
+   "kazimkarabekir": 9588,
+   "merkez": 9587,
+   "sariveliler": 9589
+  }
+ },
+ "kars": {
+  "id": 9594,
+  "districts": {
+   "akyaka": 9590,
+   "arpacay": 9591,
+   "digor": 9592,
+   "kagizman": 9593,
+   "merkez": 9594,
+   "sarikamis": 9595,
+   "selim": 9596,
+   "susuz": 17880
+  }
+ },
+ "kastamonu": {
+  "id": 9609,
+  "districts": {
+   "abana": 9597,
+   "agli": 9598,
+   "arac": 9599,
+   "azdavay": 9600,
+   "bozkurt": 9601,
+   "cide": 9603,
+   "catalzeytin": 9602,
+   "daday": 9604,
+   "devrekani": 17885,
+   "doganyurt": 9605,
+   "hanonu": 9606,
+   "ihsangazi": 9607,
+   "inebolu": 9608,
+   "kure": 9610,
+   "merkez": 9609,
+   "pinarbasi": 9611,
+   "seydiler": 17886,
+   "senpazar": 9612,
+   "taskopru": 9613,
+   "tosya": 9614
+  }
+ },
+ "kayseri": {
+  "id": 9620,
+  "districts": {
+   "akkisla": 9615,
+   "bunyan": 9616,
+   "develi": 9617,
+   "felahiye": 9618,
+   "hacilar": 9620,
+   "incesu": 9619,
+   "kocasinan": 9620,
+   "melikgazi": 9620,
+   "ozvatan": 9621,
+   "pinarbasi": 9622,
+   "sarioglan": 9623,
+   "sariz": 9624,
+   "talas": 9620,
+   "tomarza": 9625,
+   "yahyali": 9626,
+   "yesilhisar": 9627
+  }
+ },
+ "kirikkale": {
+  "id": 9635,
+  "districts": {
+   "bahsili": 9635,
+   "baliseyh": 9631,
+   "celebi": 9632,
+   "delice": 9633,
+   "karakecili": 9634,
+   "keskin": 17897,
+   "merkez": 9635,
+   "sulakyurt": 9636,
+   "yahsihan": 9635
+  }
+ },
+ "kirklareli": {
+  "id": 9638,
+  "districts": {
+   "babaeski": 17903,
+   "demirkoy": 9637,
+   "kofcaz": 9638,
+   "luleburgaz": 9639,
+   "merkez": 9638,
+   "pehlivankoy": 9640,
+   "pinarhisar": 9641,
+   "vize": 9642
+  }
+ },
+ "kirsehir": {
+  "id": 9646,
+  "districts": {
+   "akcakent": 20039,
+   "akpinar": 9643,
+   "boztepe": 9646,
+   "cicekdagi": 9644,
+   "kaman": 9645,
+   "merkez": 9646,
+   "mucur": 9647
+  }
+ },
+ "kilis": {
+  "id": 9629,
+  "districts": {
+   "elbeyli": 9628,
+   "merkez": 9629,
+   "musabeyli": 9630,
+   "polateli": 17907
+  }
+ },
+ "kocaeli": {
+  "id": 9654,
+  "districts": {
+   "basiskele": 9654,
+   "cayirova": 9648,
+   "darica": 9649,
+   "derince": 9654,
+   "dilovasi": 9650,
+   "gebze": 9651,
+   "golcuk": 9654,
+   "izmit": 9654,
+   "kandira": 9652,
+   "karamursel": 9653,
+   "kartepe": 17902,
+   "korfez": 9655
+  }
+ },
+ "konya": {
+  "id": 9676,
+  "districts": {
+   "ahirli": 9656,
+   "akoren": 9657,
+   "aksehir": 9658,
+   "altinekin": 9659,
+   "beysehir": 9660,
+   "bozkir": 9661,
+   "cihanbeyli": 9663,
+   "celtik": 9662,
+   "cumra": 9664,
+   "derbent": 9665,
+   "derebucak": 9666,
+   "doganhisar": 9667,
+   "emirgazi": 9668,
+   "eregli": 9669,
+   "guneysinir": 9670,
+   "hadim": 16704,
+   "halkapinar": 9671,
+   "huyuk": 9672,
+   "ilgin": 9673,
+   "kadinhani": 9674,
+   "karapinar": 9675,
+   "karatay": 17872,
+   "kulu": 9677,
+   "meram": 17870,
+   "sarayonu": 17874,
+   "selcuklu": 17871,
+   "seydisehir": 9678,
+   "taskent": 17873,
+   "tuzlukcu": 9679,
+   "yalihuyuk": 9680,
+   "yunak": 9681
+  }
+ },
+ "kutahya": {
+  "id": 9689,
+  "districts": {
+   "altintas": 9682,
+   "aslanapa": 9683,
+   "cavdarhisar": 9684,
+   "domanic": 9685,
+   "dumlupinar": 17906,
+   "emet": 9686,
+   "gediz": 9687,
+   "hisarcik": 9688,
+   "merkez": 9689,
+   "pazarlar": 9690,
+   "simav": 9692,
+   "saphane": 9691,
+   "tavsanli": 9693
+  }
+ },
+ "malatya": {
+  "id": 9703,
+  "districts": {
+   "akcadag": 9694,
+   "arapgir": 9695,
+   "arguvan": 9696,
+   "battalgazi": 9703,
+   "darende": 9697,
+   "dogansehir": 9698,
+   "doganyol": 9699,
+   "hekimhan": 9700,
+   "kale": 9701,
+   "kuluncak": 9702,
+   "puturge": 9704,
+   "yazihan": 9705,
+   "yesilyurt": 9706
+  }
+ },
+ "manisa": {
+  "id": 9716,
+  "districts": {
+   "ahmetli": 9707,
+   "akhisar": 9708,
+   "alasehir": 9709,
+   "demirci": 9710,
+   "golmarmara": 9711,
+   "gordes": 9712,
+   "kirkagac": 9713,
+   "koprubasi": 9714,
+   "kula": 9715,
+   "salihli": 9717,
+   "sarigol": 9718,
+   "saruhanli": 9719,
+   "selendi": 9720,
+   "soma": 9721,
+   "sehzadeler": 9716,
+   "turgutlu": 9722,
+   "yunusemre": 9716
+  }
+ },
+ "mardin": {
+  "id": 9726,
+  "districts": {
+   "artuklu": 9726,
+   "dargecit": 9723,
+   "derik": 9724,
+   "kiziltepe": 9725,
+   "mazidagi": 9727,
+   "midyat": 9728,
+   "nusaybin": 9729,
+   "omerli": 9730,
+   "savur": 17901,
+   "yesilli": 9726
+  }
+ },
+ "mersin": {
+  "id": 9737,
+  "districts": {
+   "akdeniz": 9737,
+   "anamur": 9731,
+   "aydincik": 9732,
+   "bozyazi": 9733,
+   "camliyayla": 9734,
+   "erdemli": 9735,
+   "gulnar": 9736,
+   "mezitli": 9737,
+   "mut": 9738,
+   "silifke": 9739,
+   "tarsus": 9740,
+   "toroslar": 9737,
+   "yenisehir": 9737
+  }
+ },
+ "mugla": {
+  "id": 9747,
+  "districts": {
+   "bodrum": 9741,
+   "dalaman": 9742,
+   "datca": 9743,
+   "fethiye": 9744,
+   "kavaklidere": 9747,
+   "koycegiz": 9745,
+   "marmaris": 17883,
+   "mentese": 9747,
+   "milas": 9746,
+   "ortaca": 9748,
+   "seydikemer": 17884,
+   "ula": 9749,
+   "yatagan": 9750
+  }
+ },
+ "mus": {
+  "id": 9755,
+  "districts": {
+   "bulanik": 9751,
+   "haskoy": 9752,
+   "korkut": 9753,
+   "malazgirt": 9754,
+   "merkez": 9755,
+   "varto": 9756
+  }
+ },
+ "nevsehir": {
+  "id": 9760,
+  "districts": {
+   "acigol": 9757,
+   "avanos": 17878,
+   "derinkuyu": 9760,
+   "gulsehir": 9760,
+   "hacibektas": 9758,
+   "kozakli": 9759,
+   "merkez": 9760,
+   "urgup": 9761
+  }
+ },
+ "nigde": {
+  "id": 9766,
+  "districts": {
+   "altunhisar": 9762,
+   "bor": 9763,
+   "camardi": 9764,
+   "ciftlik": 9765,
+   "merkez": 9766,
+   "ulukisla": 9767
+  }
+ },
+ "ordu": {
+  "id": 9782,
+  "districts": {
+   "akkus": 9768,
+   "altinordu": 9782,
+   "aybasti": 9769,
+   "camas": 9770,
+   "catalpinar": 9771,
+   "caybasi": 9772,
+   "fatsa": 9773,
+   "golkoy": 9774,
+   "gulyali": 9775,
+   "gurgentepe": 9776,
+   "ikizce": 9777,
+   "kabaduz": 9782,
+   "kabatas": 9778,
+   "korgan": 9779,
+   "kumru": 9780,
+   "mesudiye": 9781,
+   "persembe": 9782,
+   "ulubey": 9782,
+   "unye": 9783
+  }
+ },
+ "osmaniye": {
+  "id": 9788,
+  "districts": {
+   "bahce": 9784,
+   "duzici": 9785,
+   "hasanbeyli": 9786,
+   "kadirli": 9787,
+   "merkez": 9788,
+   "sumbas": 9789,
+   "toprakkale": 9790
+  }
+ },
+ "rize": {
+  "id": 9799,
+  "districts": {
+   "ardesen": 9791,
+   "camlihemsin": 9792,
+   "cayeli": 9793,
+   "derepazari": 9799,
+   "findikli": 9794,
+   "guneysu": 9799,
+   "hemsin": 9795,
+   "ikizdere": 9796,
+   "iyidere": 9797,
+   "kalkandere": 9799,
+   "merkez": 9799,
+   "pazar": 9798
+  }
+ },
+ "sakarya": {
+  "id": 9807,
+  "districts": {
+   "adapazari": 9807,
+   "akyazi": 9800,
+   "arifiye": 9807,
+   "erenler": 9807,
+   "ferizli": 9807,
+   "geyve": 9801,
+   "hendek": 9802,
+   "karapurcek": 9807,
+   "karasu": 9803,
+   "kaynarca": 9804,
+   "kocaali": 9805,
+   "pamukova": 9806,
+   "sapanca": 9807,
+   "serdivan": 9807,
+   "sogutlu": 9807,
+   "tarakli": 9808
+  }
+ },
+ "samsun": {
+  "id": 9819,
+  "districts": {
+   "alacam": 9810,
+   "asarcik": 9811,
+   "atakum": 17911,
+   "ayvacik": 9812,
+   "bafra": 9813,
+   "canik": 9819,
+   "carsamba": 9814,
+   "havza": 9815,
+   "ilkadim": 9819,
+   "kavak": 9816,
+   "ladik": 9817,
+   "ondokuzmayis": 9809,
+   "salipazari": 9818,
+   "tekkekoy": 9820,
+   "terme": 9821,
+   "vezirkopru": 9822,
+   "yakakent": 9823
+  }
+ },
+ "sanliurfa": {
+  "id": 9831,
+  "districts": {
+   "akcakale": 9824,
+   "birecik": 9825,
+   "bozova": 9826,
+   "ceylanpinar": 9827,
+   "eyyubiye": 9831,
+   "halfeti": 9828,
+   "haliliye": 9831,
+   "harran": 9829,
+   "hilvan": 9830,
+   "karakopru": 9831,
+   "siverek": 9832,
+   "suruc": 9833,
+   "viransehir": 9834
+  }
+ },
+ "siirt": {
+  "id": 9839,
+  "districts": {
+   "baykan": 9835,
+   "eruh": 9836,
+   "kurtalan": 9837,
+   "merkez": 9839,
+   "pervari": 9838,
+   "sirvan": 17888,
+   "tillo": 9839
+  }
+ },
+ "sinop": {
+  "id": 9847,
+  "districts": {
+   "ayancik": 9840,
+   "boyabat": 9841,
+   "dikmen": 9842,
+   "duragan": 9843,
+   "erfelek": 9844,
+   "gerze": 9845,
+   "merkez": 9847,
+   "sarayduzu": 9846,
+   "turkeli": 9848
+  }
+ },
+ "sivas": {
+  "id": 9868,
+  "districts": {
+   "akincilar": 9856,
+   "altinyayla": 9857,
+   "divrigi": 9858,
+   "dogansar": 9859,
+   "gemerek": 9860,
+   "golova": 9861,
+   "gurun": 9862,
+   "hafik": 9863,
+   "imranli": 9864,
+   "kangal": 9865,
+   "koyulhisar": 9866,
+   "merkez": 9868,
+   "susehri": 9869,
+   "sarkisla": 9867,
+   "ulas": 17920,
+   "yildizeli": 9870,
+   "zara": 9871
+  }
+ },
+ "sirnak": {
+  "id": 9854,
+  "districts": {
+   "beytussebap": 9849,
+   "cizre": 9850,
+   "guclukonak": 9851,
+   "idil": 9852,
+   "merkez": 9854,
+   "silopi": 9853,
+   "uludere": 9855
+  }
+ },
+ "tekirdag": {
+  "id": 9879,
+  "districts": {
+   "cerkezkoy": 9872,
+   "corlu": 9873,
+   "ergene": 17904,
+   "hayrabolu": 9874,
+   "kapakli": 17905,
+   "malkara": 9876,
+   "marmaraereglisi": 9875,
+   "muratli": 9879,
+   "saray": 9877,
+   "suleymanpasa": 9879,
+   "sarkoy": 9878
+  }
+ },
+ "tokat": {
+  "id": 9887,
+  "districts": {
+   "almus": 9880,
+   "artova": 9881,
+   "basciftlik": 9882,
+   "erbaa": 17910,
+   "merkez": 9887,
+   "niksar": 9883,
+   "pazar": 9884,
+   "resadiye": 9885,
+   "sulusaray": 9886,
+   "turhal": 9888,
+   "yesilyurt": 9889,
+   "zile": 9890
+  }
+ },
+ "trabzon": {
+  "id": 9905,
+  "districts": {
+   "akcaabat": 9891,
+   "arakli": 9892,
+   "arsin": 9893,
+   "besikduzu": 9894,
+   "carsibasi": 9895,
+   "caykara": 9896,
+   "dernekpazari": 9897,
+   "duzkoy": 9898,
+   "hayrat": 9899,
+   "koprubasi": 9900,
+   "macka": 9905,
+   "of": 9901,
+   "ortahisar": 9905,
+   "surmene": 9903,
+   "salpazari": 9902,
+   "tonya": 9904,
+   "vakfikebir": 9906,
+   "yomra": 9907
+  }
+ },
+ "tunceli": {
+  "id": 9914,
+  "districts": {
+   "cemisgezek": 9908,
+   "hozat": 9909,
+   "mazgirt": 9914,
+   "merkez": 9914,
+   "nazimiye": 9910,
+   "ovacik": 9911,
+   "pertek": 9912,
+   "pulumur": 9913
+  }
+ },
+ "usak": {
+  "id": 9919,
+  "districts": {
+   "banaz": 9915,
+   "esme": 9916,
+   "karahalli": 9917,
+   "merkez": 9919,
+   "sivasli": 9918,
+   "ulubey": 17909
+  }
+ },
+ "van": {
+  "id": 9930,
+  "districts": {
+   "bahcesaray": 9920,
+   "baskale": 9921,
+   "caldiran": 9922,
+   "catak": 9923,
+   "edremit": 9924,
+   "ercis": 9925,
+   "gevas": 9926,
+   "gurpinar": 17912,
+   "ipekyolu": 9930,
+   "muradiye": 9927,
+   "ozalp": 9928,
+   "saray": 9929,
+   "tusba": 9930
+  }
+ },
+ "yalova": {
+  "id": 9935,
+  "districts": {
+   "altinova": 9931,
+   "armutlu": 9932,
+   "cinarcik": 9933,
+   "ciftlikkoy": 9935,
+   "merkez": 9935,
+   "termal": 9934
+  }
+ },
+ "yozgat": {
+  "id": 9949,
+  "districts": {
+   "akdagmadeni": 9936,
+   "aydincik": 9937,
+   "bogazliyan": 9938,
+   "candir": 9939,
+   "cayiralan": 9940,
+   "cekerek": 9941,
+   "kadisehri": 9942,
+   "merkez": 9949,
+   "saraykent": 9943,
+   "sarikaya": 9944,
+   "sefaatli": 17879,
+   "sorgun": 9946,
+   "yenifakili": 9947,
+   "yerkoy": 9948
+  }
+ },
+ "zonguldak": {
+  "id": 9955,
+  "districts": {
+   "alapli": 9950,
+   "caycuma": 9951,
+   "devrek": 9952,
+   "eregli": 9954,
+   "gokcebey": 9953,
+   "kilimli": 9955,
+   "kozlu": 9955,
+   "merkez": 9955
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# İftarVaktim
+
+> Türkiye'nin 81 ili ve 973 ilçesi için reklamsız iftar, sahur (imsak) ve namaz vakitleri. Vakitler Diyanet İşleri Başkanlığı'nın yayımladığı vakitlerdir; ayrıca hesaplama yapılmaz.
+
+## Adres yapısı
+- İl sayfası: https://www.iftarvaktim.com/{il} (örnek: https://www.iftarvaktim.com/izmir)
+- İlçe sayfası: https://www.iftarvaktim.com/{il}/{ilce} (örnek: https://www.iftarvaktim.com/izmir/karsiyaka)
+- Her sayfada o günün imsak, güneş, öğle, ikindi, akşam (iftar) ve yatsı vakitleri ile sonraki 30 günün tablosu bulunur.
+- Tüm sayfalar: https://www.iftarvaktim.com/sitemap.xml

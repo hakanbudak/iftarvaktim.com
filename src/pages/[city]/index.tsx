@@ -5,17 +5,20 @@ import CurrentTimeAndIftarCountdown from '@/components/time/currentTime';
 import { getAllCitySlugs, getCityFromSlug, getCitySlug } from '@/utils/slugify';
 import { turkeyLocations } from '@/data/turkeyLocations';
 import Link from 'next/link';
+import { getPageData, PageData } from '@/lib/diyanet';
+import { SEASON_YEAR } from '@/config';
+import LocationFaq, { todayLine } from '@/components/content/LocationFaq';
 
-interface CityPageProps {
+interface CityPageProps extends PageData {
     city: string;
     citySlug: string;
     districts: { name: string; slug: string }[];
 }
 
-const CityPage = ({ city, citySlug, districts }: CityPageProps) => {
-    const title = `${city} İftar Vakti 2026 - Sahur ve İmsak Saatleri | İftarVaktim`;
-    const description = `${city} için güncel iftar vakti, sahur saatleri ve Ramazan imsakiyesi 2026. ${city} bugün iftara ne kadar kaldı? Diyanet uyumlu namaz vakitleri.`;
-    const canonicalUrl = `https://iftarvaktim.com/${citySlug}`;
+const CityPage = ({ city, citySlug, districts, days, hijri }: CityPageProps) => {
+    const title = `${city} İftar Vakti ${SEASON_YEAR} - Sahur ve İmsak Saatleri | İftarVaktim`;
+    const description = `${city} iftar vakti: ${todayLine(days)}Sahur saatleri ve Ramazan imsakiyesi ${SEASON_YEAR}. ${city} bugün iftara ne kadar kaldı? Diyanet İşleri Başkanlığı vakitleriyle birebir aynı.`;
+    const canonicalUrl = `https://www.iftarvaktim.com/${citySlug}`;
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -26,7 +29,7 @@ const CityPage = ({ city, citySlug, districts }: CityPageProps) => {
         isPartOf: {
             '@type': 'WebSite',
             name: 'İftarVaktim',
-            url: 'https://iftarvaktim.com'
+            url: 'https://www.iftarvaktim.com'
         },
         about: {
             '@type': 'City',
@@ -56,7 +59,7 @@ const CityPage = ({ city, citySlug, districts }: CityPageProps) => {
                 <meta name="twitter:title" content={title} />
                 <meta name="twitter:description" content={description} />
 
-                <meta name="keywords" content={`${city} iftar vakti, ${city} sahur, ${city} imsak, ${city} namaz vakitleri, ${city} imsakiye 2026, ramazan ${city}`} />
+                <meta name="keywords" content={`${city} iftar vakti, ${city} sahur, ${city} imsak, ${city} namaz vakitleri, ${city} imsakiye ${SEASON_YEAR}, ramazan ${city}`} />
 
                 <script
                     type="application/ld+json"
@@ -66,7 +69,8 @@ const CityPage = ({ city, citySlug, districts }: CityPageProps) => {
 
             <main className="min-h-screen relative flex items-center justify-center py-10 bg-background text-gray-800">
                 <div className="relative z-10 w-full max-w-7xl px-4">
-                    <CurrentTimeAndIftarCountdown initialCity={city} />
+                    <CurrentTimeAndIftarCountdown city={city} days={days} hijri={hijri} />
+                    <LocationFaq place={city} days={days} />
 
                     {districts.length > 0 && (
                         <div className="max-w-4xl mx-auto mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -119,7 +123,10 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
             city,
             citySlug,
             districts,
+            ...getPageData(citySlug),
         },
+        // Bugünün vakitleri HTML'de güncel kalsın diye saatte bir yeniden üretilir
+        revalidate: 3600,
     };
 };
 

@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import IconLocation from "@/components/icon/IconLocation";
 import MonthlyPrayerTimes from "./monthlyPrayerTimes";
-import { useLocation } from '@/hooks/useLocation';
-import { usePrayerTimes } from '@/hooks/usePrayerTimes';
 import SimpleCard from '@/components/layout/SimpleCard';
 import { useNotifications } from '@/hooks/useNotifications';
 import VerseCard from '@/components/content/VerseCard';
@@ -13,16 +11,45 @@ import PwaInstallButton from '@/components/layout/PwaInstallButton';
 import { useAdhan } from '@/hooks/useAdhan';
 import SahurAlarmButton from '@/components/layout/SahurAlarmButton';
 import { getCitySlug, getDistrictSlug } from '@/utils/slugify';
+import { turkeyToday } from '@/utils/turkeyDate';
+import { IftarData } from '@/types';
 
 interface Props {
-    initialCity?: string;
-    initialDistrict?: string;
+    city: string;
+    district?: string;
+    // 'YYYY-AA-GG' -> 'imsak güneş öğle ikindi akşam yatsı' (Diyanet), bugünden itibaren
+    days: Record<string, string>;
+    // 'YYYY-AA-GG' -> '6 Recep 1448' (Diyanet'in hicri tarihi)
+    hijri: Record<string, string>;
 }
 
-const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) => {
+const CurrentTimeAndIftarCountdown = ({ city, district = '', days, hijri }: Props) => {
     const router = useRouter();
-    const { city, district, coords, locationForAPI, changeCity, changeDistrict, loading: locationLoading } = useLocation(initialCity, initialDistrict);
-    const { data: iftarData, monthlyData, dates, loading: timesLoading, error } = usePrayerTimes(coords, locationForAPI);
+    const dayKeys = useMemo(() => Object.keys(days), [days]);
+    // Sunucunun sayfayı ürettiği günle başlar; tarayıcıda gün değişince güncellenir
+    const [today, setToday] = useState<string>(dayKeys[0] ?? '');
+
+    const iftarData = useMemo<IftarData | null>(() => {
+        const row = days[today];
+        if (!row) return null;
+        const times = row.split(' ');
+        return {
+            city: district || city,
+            iftarTime: times[4],
+            sahurTime: times[0],
+            times,
+            today: new Intl.DateTimeFormat('tr-TR', {
+                day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'Europe/Istanbul'
+            }).format(new Date(`${today}T12:00:00+03:00`)),
+        };
+    }, [days, today, city, district]);
+
+    // Ramazan günü Diyanet'in hicri tarihinden gelir; elle tarih tutulmaz
+    const [hijriDay, hijriMonth] = (hijri[today] ?? '').split(' ');
+    const ramadanDay = hijriMonth === 'Ramazan' ? Number(hijriDay) : null;
+
+    // İftardan sonraki geri sayım yarının imsakına göre yapılır
+    const tomorrowSahur = days[dayKeys[dayKeys.indexOf(today) + 1]]?.split(' ')[0];
 
     const { permission, requestPermission } = useNotifications(iftarData);
     const { isPlaying, stopAdhan } = useAdhan(iftarData);
@@ -30,7 +57,6 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
     const [countdown, setCountdown] = useState<string>('');
     const [targetLabel, setTargetLabel] = useState<string>('İFTARA KALAN SÜRE');
     const [greeting, setGreeting] = useState<string>('');
-    const [ramadanDay, setRamadanDay] = useState<number | null>(null);
 
     const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false);
     const [citySearchTerm, setCitySearchTerm] = useState('');
@@ -55,6 +81,14 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
         );
     }, [availableDistricts, districtSearchTerm]);
 
+    // Seçimi hatırla (ana sayfa bir sonraki girişte buraya yönlendirir) ve o yerin sayfasına git
+    const goTo = (newCity: string, newDistrict = '') => {
+        localStorage.setItem('selectedCity', newCity);
+        if (newDistrict) localStorage.setItem('selectedDistrict', newDistrict);
+        else localStorage.removeItem('selectedDistrict');
+        router.push(`/${getCitySlug(newCity)}${newDistrict ? `/${getDistrictSlug(newDistrict)}` : ''}`);
+    };
+
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (cityDropdownRef.current && !cityDropdownRef.current.contains(event.target as Node)) {
@@ -69,16 +103,11 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
     }, []);
 
     useEffect(() => {
-        if (!city) return;
-        const citySlug = getCitySlug(city);
-        const districtSlug = district ? getDistrictSlug(district) : '';
-        const newPath = districtSlug ? `/${citySlug}/${districtSlug}` : `/${citySlug}`;
-
-        if (router.asPath !== newPath) {
-            router.replace(newPath, undefined, { shallow: true });
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [city, district]);
+        const syncToday = () => setToday(turkeyToday());
+        syncToday();
+        const timer = setInterval(syncToday, 30000);
+        return () => clearInterval(timer);
+    }, []);
 
     useEffect(() => {
         if (!isCityDropdownOpen) {
@@ -91,22 +120,6 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
             setDistrictSearchTerm('');
         }
     }, [isDistrictDropdownOpen]);
-
-    useEffect(() => {
-        const now = new Date();
-        const ramadanStart = new Date(2026, 1, 19);
-
-        const diffTime = now.getTime() - ramadanStart.getTime();
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-        if (diffDays > 0 && diffDays <= 30) {
-            setRamadanDay(diffDays);
-        } else if (diffDays === 0) {
-            setRamadanDay(1);
-        } else {
-            setRamadanDay(null);
-        }
-    }, []);
 
     useEffect(() => {
         if (!iftarData?.iftarTime || !iftarData?.sahurTime) return;
@@ -126,7 +139,6 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
             let targetDate = iftarDate;
             let label = 'İFTARA KALAN SÜRE';
             let nextGreeting = '';
-            let newBg = 'bg-gray-50'; // Default
 
             const hour = now.getHours();
 
@@ -134,35 +146,28 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
                 targetDate = sahurDate;
                 label = 'SAHURA KALAN SÜRE';
                 nextGreeting = 'Hayırlı Sahurlar, Bereketli Olsun';
-                newBg = 'bg-gradient-to-b from-indigo-50 to-white'; // Night/Sahur
             }
             else if (now >= sahurDate && now < iftarDate) {
                 targetDate = iftarDate;
                 label = 'İFTARA KALAN SÜRE';
                 if (targetDate.getTime() - now.getTime() < 1000 * 60 * 60) {
                     nextGreeting = 'Sabrın sonu selamettir, az kaldı...';
-                    newBg = 'bg-gradient-to-b from-orange-50 to-white'; // Evening approach
                 } else if (hour >= 11 && hour < 17) {
                     nextGreeting = 'Hayırlı Günler, Kolaylıklar Dilerim';
-                    newBg = 'bg-gradient-to-b from-amber-50/50 to-white'; // Day
                 } else {
                     nextGreeting = 'Hayırlı Sabahlar';
-                    newBg = 'bg-gradient-to-b from-sky-50/50 to-white'; // Morning
                 }
             }
             else {
-                const tomorrowSahur = new Date(sahurDate);
-                tomorrowSahur.setDate(tomorrowSahur.getDate() + 1);
-                targetDate = tomorrowSahur;
+                const tomorrowSahurDate = parseTime(tomorrowSahur ?? iftarData.sahurTime);
+                tomorrowSahurDate.setDate(tomorrowSahurDate.getDate() + 1);
+                targetDate = tomorrowSahurDate;
 
                 label = 'SAHURA KALAN SÜRE';
                 nextGreeting = 'Allah Kabul Etsin, Hayırlı İftarlar';
 
                 if (hour >= 22 || hour < 4) {
                     nextGreeting = 'Hayırlı Geceler, Allah Rahatlık Versin';
-                    newBg = 'bg-gradient-to-b from-slate-100 to-white'; // Late night
-                } else {
-                    newBg = 'bg-gradient-to-b from-indigo-50/50 to-white'; // After Iftar
                 }
             }
 
@@ -184,87 +189,18 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
         updateCountdown();
         const timer = setInterval(updateCountdown, 1000);
         return () => clearInterval(timer);
-    }, [iftarData]);
-
-    const isLoading = locationLoading || timesLoading;
-
-    if (error) {
-        return (
-            <SimpleCard className="flex flex-col items-center justify-center min-h-[400px]">
-                <div className="text-xl font-semibold text-red-500 mb-4">{error}</div>
-                <div className="relative" ref={cityDropdownRef}>
-                    <button
-                        onClick={() => setIsCityDropdownOpen(!isCityDropdownOpen)}
-                        className="flex items-center justify-between min-w-[200px] gap-2 bg-primary-50 border border-primary-200 text-gray-700 py-3 px-6 rounded-full focus:outline-none focus:bg-white focus:border-primary-500 transition-all font-medium"
-                    >
-                        {city || 'Şehir Seçiniz'}
-                        <svg
-                            className={`fill-current h-4 w-4 transition-transform ${isCityDropdownOpen ? 'rotate-180' : ''}`}
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 20 20"
-                        >
-                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                        </svg>
-                    </button>
-
-                    {isCityDropdownOpen && (
-                        <div className="absolute z-50 top-full mt-2 w-full bg-white rounded-xl shadow-xl border border-gray-100 max-h-[300px] overflow-hidden animate-fade-in flex flex-col">
-                            <div className="p-2 border-b border-gray-100 bg-gray-50/50 sticky top-0 z-10">
-                                <input
-                                    type="text"
-                                    placeholder="Şehir Ara..."
-                                    value={citySearchTerm}
-                                    onChange={(e) => setCitySearchTerm(e.target.value)}
-                                    className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-primary-400 focus:ring-1 focus:ring-primary-200"
-                                    autoFocus
-                                    onClick={(e) => e.stopPropagation()}
-                                />
-                            </div>
-                            <div className="overflow-y-auto overflow-x-hidden flex-1">
-                                {filteredCities.length > 0 ? (
-                                    filteredCities.map((c) => (
-                                        <div
-                                            key={c}
-                                            onClick={() => {
-                                                changeCity(c);
-                                                setIsCityDropdownOpen(false);
-                                            }}
-                                            className={`px-4 py-3 cursor-pointer transition-colors text-left text-sm
-                                                ${c === city ? 'bg-primary-50 text-primary-700 font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}
-                                            `}
-                                        >
-                                            {c}
-                                        </div>
-                                    ))
-                                ) : (
-                                    <div className="px-4 py-3 text-sm text-gray-400 text-center">Şehir bulunamadı</div>
-                                )}
-                            </div>
-                        </div>
-                    )}
-                </div>
-            </SimpleCard>
-        );
-    }
+    }, [iftarData, tomorrowSahur]);
 
     return (
         <div className="w-full mx-auto space-y-8 animate-fade-in max-w-4xl">
             {iftarData ? (
                 <SimpleCard className="relative overflow-visible text-center !p-10 border-t-8 border-primary-500">
-                    {isLoading && (
-                        <div className="absolute inset-0 bg-white/80 backdrop-blur-sm z-50 flex items-center justify-center rounded-2xl">
-                            <div className="flex flex-col items-center gap-3">
-                                <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-500 rounded-full animate-spin"></div>
-                                <span className="text-primary-600 font-medium text-sm">Güncelleniyor...</span>
-                            </div>
-                        </div>
-                    )}
                     <div className="flex flex-col items-center z-10 relative">
                         {/* Greeting & Ramadan Progress */}
                         <div className="w-full flex justify-between items-center mb-6 px-2 text-sm text-primary-600 font-medium flex-nowrap gap-2">
                             <div className="flex items-center gap-1 min-w-0">
                                 <span className="flex-shrink-0">🌙</span>
-                                <span className="truncate">{ramadanDay ? `Ramazan'ın ${ramadanDay}. Günü` : 'Ramazan Bekleniyor'}</span>
+                                <span className="truncate">{ramadanDay ? `Ramazan'ın ${ramadanDay}. Günü` : hijri[today] || 'Ramazan Bekleniyor'}</span>
                             </div>
                             <div className="flex items-center gap-2 flex-shrink-0">
                                 {isPlaying && (
@@ -328,7 +264,7 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
                                                     <div
                                                         key={c}
                                                         onClick={() => {
-                                                            changeCity(c);
+                                                            goTo(c);
                                                             setIsCityDropdownOpen(false);
                                                         }}
                                                         className={`px-4 py-2.5 cursor-pointer transition-colors text-sm border-b border-gray-50 last:border-0
@@ -381,7 +317,7 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
                                                         <div
                                                             key={d}
                                                             onClick={() => {
-                                                                changeDistrict(d);
+                                                                goTo(city, d);
                                                                 setIsDistrictDropdownOpen(false);
                                                             }}
                                                             className={`px-4 py-2.5 cursor-pointer transition-colors text-sm border-b border-gray-50 last:border-0
@@ -439,24 +375,24 @@ const CurrentTimeAndIftarCountdown = ({ initialCity, initialDistrict }: Props) =
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="hidden sm:block w-4 h-4 text-primary-400">
                                     <path fillRule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clipRule="evenodd" />
                                 </svg>
-                                <span>Vakitler Diyanet İşleri Başkanlığı verileriyle uyumludur</span>
+                                <span>Vakitler Diyanet İşleri Başkanlığı&apos;nın yayımladığı vakitlerdir</span>
                             </p>
                         </div>
                     </div>
                 </SimpleCard>
             ) : (
                 <SimpleCard className="flex items-center justify-center min-h-[300px]">
-                    <div className="flex flex-col items-center gap-3">
-                        <div className="w-12 h-12 border-4 border-primary-200 border-t-primary-500 rounded-full animate-spin"></div>
-                        <span className="text-primary-600 font-medium">Namaz vakitleri yükleniyor...</span>
-                    </div>
+                    <span className="text-primary-600 font-medium">Bugünün vakitleri bulunamadı, lütfen sayfayı yenileyin.</span>
                 </SimpleCard>
             )}
 
             <VerseCard />
 
             <SimpleCard>
-                <MonthlyPrayerTimes monthlyTimes={monthlyData} dates={dates} />
+                <MonthlyPrayerTimes
+                    monthlyTimes={dayKeys.map(key => days[key].split(' '))}
+                    dates={dayKeys.map(key => key.split('-').reverse().join('/'))}
+                />
             </SimpleCard>
         </div>
     );
