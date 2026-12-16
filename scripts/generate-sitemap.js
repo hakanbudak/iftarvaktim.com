@@ -79,6 +79,17 @@ const generateSitemap = () => {
     });
   });
 
+  // Rehber: src/pages/rehber altındaki her dosya bir sayfadır (index -> /rehber)
+  fs.readdirSync(path.join(__dirname, '../src/pages/rehber')).forEach(file => {
+    const slug = file.replace(/\.tsx$/, '');
+    urls.push(`  <url>
+    <loc>${SITE_URL}/rehber${slug === 'index' ? '' : `/${slug}`}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>`);
+  });
+
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
