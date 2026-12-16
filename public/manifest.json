@@ -1,11 +1,11 @@
 {
-    "name": "IftarTime",
-    "short_name": "IftarTime",
-    "description": "Modern İftar ve Namaz Vakitleri Uygulaması",
+    "name": "İftarVaktim",
+    "short_name": "İftarVaktim",
+    "description": "Reklamsız iftar, sahur ve namaz vakitleri",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",
-    "theme_color": "#4f46e5",
+    "theme_color": "#065f46",
     "icons": [
         {
             "src": "/favicon.ico",

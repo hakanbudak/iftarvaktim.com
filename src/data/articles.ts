@@ -40,4 +40,9 @@ export const articles = [
         title: 'İftar Duası: Okunuşu ve Anlamı',
         description: 'İftar açarken okunan duanın Arapçası, Türkçe okunuşu ve anlamı; Diyanet yayınlarına göre Hz. Peygamber\'in iftarı nasıl açtığı.',
     },
+    {
+        slug: 'sahurda-ne-yenir',
+        title: 'Sahurda Ne Yenir? Tok Tutan Sahur Önerileri',
+        description: 'Sağlık Bakanlığı önerilerine göre sahurda ne yenmeli, nelerden kaçınmalı ve iftar nasıl açılmalı. Gün boyu tok tutan sahur için pratik bilgiler.',
+    },
 ] as const;

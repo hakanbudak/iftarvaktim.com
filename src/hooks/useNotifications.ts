@@ -21,37 +21,24 @@ export const useNotifications = (iftarData: IftarData | null) => {
         }
     };
 
+    // Bildirimler tam dakikasında zamanlanır; eski dakikalık yoklama "vakit girdi" bildirimini bir dakikaya kadar erken gönderiyordu.
+    // shortcut: cihaz saatinin Türkiye saati olduğu varsayılır ve yalnızca sekme açıkken çalışır; kapalıyken bildirim için push sunucusu gerekir.
     useEffect(() => {
-        if (!iftarData) return;
+        if (!iftarData || permission !== 'granted') return;
 
-        const checkTime = () => {
-            if (permission !== 'granted') return;
+        const [hour, minute] = iftarData.iftarTime.split(':').map(Number);
+        const iftar = new Date();
+        iftar.setHours(hour, minute, 0, 0);
 
-            const now = new Date();
-            const iftarTimeArr = iftarData.iftarTime.split(/[- :]/);
-            const iftarDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(),
-                parseInt(iftarTimeArr[0]), parseInt(iftarTimeArr[1]), 0);
-
-            const diff = iftarDate.getTime() - now.getTime();
-            const diffMinutes = Math.floor(diff / 1000 / 60);
-
-            if (diffMinutes === 15) {
-                new Notification('İftar Vaktine 15 Dakika Kaldı!', {
-                    body: `${iftarData.city} için iftar vakti yaklaşıyor.`,
-                    icon: '/icon.png'
-                });
-            }
-
-            if (diffMinutes === 0 && diff > 0 && diff < 60000) {
-                new Notification('Hayırlı İftarlar!', {
-                    body: `${iftarData.city} için iftar vakti girdi.`,
-                    icon: '/icon.png'
-                });
-            }
+        const schedule = (at: number, title: string, body: string) => {
+            const delay = at - Date.now();
+            return delay > 0 ? setTimeout(() => new Notification(title, { body, icon: '/icon.png' }), delay) : undefined;
         };
-
-        const timer = setInterval(checkTime, 60000);
-        return () => clearInterval(timer);
+        const timers = [
+            schedule(iftar.getTime() - 15 * 60000, 'İftar Vaktine 15 Dakika Kaldı!', `${iftarData.city} için iftar vakti yaklaşıyor.`),
+            schedule(iftar.getTime(), 'Hayırlı İftarlar!', `${iftarData.city} için iftar vakti girdi.`),
+        ];
+        return () => timers.forEach(timer => timer && clearTimeout(timer));
     }, [iftarData, permission]);
 
     return { permission, requestPermission };
