@@ -5,6 +5,7 @@ import CurrentTimeAndIftarCountdown from '@/components/time/currentTime';
 import { getAllCityDistrictPairs, getCityFromSlug, getDistrictFromSlug, toSlug } from '@/utils/slugify';
 import { turkeyLocations } from '@/data/turkeyLocations';
 import Link from 'next/link';
+import LinkColumns from '@/components/content/LinkColumns';
 import { getPageData, PageData } from '@/lib/diyanet';
 import { SEASON_YEAR } from '@/config';
 import CityLinks from '@/components/content/CityLinks';
@@ -119,20 +120,7 @@ const DistrictPage = ({ city, district, citySlug, districtSlug, siblings, days, 
                     </div>
 
                     {siblings.length > 0 && (
-                        <div className="max-w-4xl mx-auto mt-6 card-minimal p-6">
-                            <h2 className="text-lg font-bold text-gray-800 mb-4">{city} Diğer İlçeleri İftar Saatleri</h2>
-                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-                                {siblings.map(d => (
-                                    <Link
-                                        key={d.slug}
-                                        href={`/${citySlug}/${d.slug}`}
-                                        className="text-sm text-primary-600 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg transition-colors"
-                                    >
-                                        {d.name}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
+                        <LinkColumns title={`${city} Diğer İlçeleri İftar Saatleri`} links={siblings.map(d => ({ href: `/${citySlug}/${d.slug}`, name: d.name }))} />
                     )}
                     <CityLinks />
                 </div>

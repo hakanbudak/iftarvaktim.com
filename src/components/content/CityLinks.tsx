@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TurkeyMap from './TurkeyMap';
 import { getAllCitySlugs, getCityFromSlug } from '@/utils/slugify';
 
 // Her sayfadan 81 ile bağlantı: arama motorlarının bütün il sayfalarına tek adımda ulaşmasını sağlar.
@@ -12,6 +13,7 @@ const groups = getAllCitySlugs().reduce<Record<string, string[]>>((acc, slug) =>
 const CityLinks = () => (
     <section className="max-w-6xl mx-auto mt-12">
         <h2 className="font-serif text-[25px] lg:text-3xl font-semibold text-ink text-center">İllere Göre İftar Saatleri</h2>
+        <TurkeyMap />
         <div className="mt-6 columns-2 sm:columns-3 lg:columns-5 gap-9">
             {Object.keys(groups).sort((a, b) => a.localeCompare(b, 'tr')).map(letter => (
                 <div key={letter} className="break-inside-avoid mb-4">
