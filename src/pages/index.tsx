@@ -69,6 +69,9 @@ export default function Home({ days, hijri }: PageData) {
                 {a.title}
               </Link>
             ))}
+            <Link href="/sayac" className="block text-sm text-primary-600 hover:text-primary-800 py-1 mt-2 font-medium">
+              Sitenize ücretsiz iftar sayacı ekleyin
+            </Link>
           </div>
         </div>
       </main>
