@@ -61,3 +61,10 @@ export const getImsakiye = (citySlug: string, districtSlug?: string): RamadanDay
 export const getPageData = (citySlug: string, districtSlug?: string): PageData => {
     return { days: readWindow(`times/${placeId(citySlug, districtSlug)}.json`), hijri: readWindow('hijri.json'), ramadan: hasRamadan() };
 };
+
+// Mobil uygulama için: bugünden verinin sonuna kadar tüm günler (uygulama bunu saklar, çevrimdışı çalışır)
+export const getAllFromToday = (citySlug: string, districtSlug?: string): { days: Days; hijri: Days } => {
+    const today = now();
+    const from = (all: Days) => Object.fromEntries(Object.entries(all).filter(([date]) => date >= today));
+    return { days: from(readAll(`times/${placeId(citySlug, districtSlug)}.json`)), hijri: from(readAll('hijri.json')) };
+};

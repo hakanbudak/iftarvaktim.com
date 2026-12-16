@@ -44,7 +44,7 @@ export default function Sayac({ place, href, days }: Props) {
                     {next ? `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}` : '--:--:--'}
                 </div>
                 <div className="text-sm">{next ? `İftar ${next.time} · kalan süre` : 'İftar saati yükleniyor'}</div>
-                <div className="text-xs text-gray-500 mt-2">iftarvaktim.com · Diyanet vakitleri</div>
+                <div className="text-xs text-gray-500 mt-2">iftarvaktim.com</div>
             </a>
         </>
     );
