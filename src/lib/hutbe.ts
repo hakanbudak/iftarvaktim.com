@@ -1,9 +1,8 @@
-// Diyanet'in yayımladığı Türkçe cuma hutbeleri. Metni kopyalamıyoruz; başlık, tarih ve Diyanet'teki PDF/ses adresini alıyoruz.
+// Diyanet'in yayımladığı Türkçe cuma hutbeleri. Metni kopyalamıyoruz; başlık, tarih ve Diyanet'teki ses adresini alıyoruz.
 export interface Hutbe {
     date: string; // 18.12.2026
     title: string;
-    pdf: string;
-    audio: string | null;
+    audio: string;
 }
 
 const HOST = 'https://dinhizmetleri.diyanet.gov.tr';
@@ -15,9 +14,9 @@ export const parseHutbeler = (html: string): Hutbe[] =>
     [...html.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].flatMap(([, row]) => {
         const date = row.match(/<nobr>(\d{2}\.\d{2}\.\d{4})<\/nobr>/)?.[1];
         const title = row.match(/<\/nobr><\/td><td[^>]*>([^<]+)</)?.[1];
-        const pdf = row.match(/href="([^"]+\.pdf)"/i)?.[1];
         const audio = row.match(/href="([^"]+\.mp3)"/i)?.[1];
-        return date && title && pdf ? [{ date, title: text(title), pdf: HOST + text(pdf), audio: audio ? HOST + text(audio) : null }] : [];
+        // Sesi olmayan hutbe listeye girmez: sayfa yalnızca dinlemek içindir
+        return date && title && audio ? [{ date, title: text(title), audio: HOST + text(audio) }] : [];
     });
 
 // Sayfa okunamaz ya da biçimi değişirse hata verir; çağıran eski kopyayı göstermeye devam eder.

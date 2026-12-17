@@ -1,10 +1,12 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
+import { useState } from 'react';
+import Player from '@/components/content/Player';
 import { getHutbeler, HUTBE_SOURCE, type Hutbe } from '@/lib/hutbe';
 
-const title = 'Cuma Hutbesi: Bu Haftanın Hutbesini Dinle ve Oku | İftarVaktim';
-const description = 'Diyanet İşleri Başkanlığı\'nın bu haftaki cuma hutbesini dinleyin ya da PDF olarak okuyun. Önceki haftaların hutbeleri de listede.';
+const title = 'Cuma Hutbesi Dinle: Bu Haftanın Hutbesi | İftarVaktim';
+const description = 'Diyanet İşleri Başkanlığı\'nın bu haftaki cuma hutbesini reklamsız dinleyin. Önceki haftaların hutbeleri de listede.';
 
 export const getStaticProps: GetStaticProps<{ list: Hutbe[] }> = async () => {
     try {
@@ -16,11 +18,9 @@ export const getStaticProps: GetStaticProps<{ list: Hutbe[] }> = async () => {
     }
 };
 
-const Links = ({ h }: { h: Hutbe }) => (
-    <a href={h.pdf} target="_blank" rel="noopener" className="text-primary-600 underline">Metni oku (PDF)</a>
-);
-
 export default function HutbePage({ list }: { list: Hutbe[] }) {
+    // Çalan hutbenin listedeki yeri; -1 = hiçbiri
+    const [now, setNow] = useState(-1);
     const [latest, ...older] = list;
     return (
         <>
@@ -40,26 +40,33 @@ export default function HutbePage({ list }: { list: Hutbe[] }) {
                     <h1 className="mt-4 font-serif text-3xl font-semibold">Cuma Hutbesi</h1>
 
                     {latest ? (
-                        <section className="mt-6 card-minimal p-6">
+                        <section className="mt-6 card-minimal p-6 text-center">
                             <p className="text-sm text-gold">Bu haftanın hutbesi · {latest.date}</p>
-                            <h2 className="mt-1 font-serif text-2xl font-semibold">{latest.title}</h2>
-                            {latest.audio && <audio controls preload="none" src={latest.audio} className="mt-4 w-full" />}
-                            <p className="mt-4"><Links h={latest} /></p>
+                            <h2 className="mt-1 font-serif text-3xl font-semibold">{latest.title}</h2>
+                            <button type="button" onClick={() => setNow(0)}
+                                className="mt-5 inline-flex items-center justify-center gap-3 min-h-[56px] px-8 rounded-full bg-primary-700 hover:bg-primary-800 text-white text-lg font-semibold">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+                                {now === 0 ? 'Çalıyor' : 'Hutbeyi dinle'}
+                            </button>
                         </section>
                     ) : (
                         <p className="mt-6 card-minimal p-6">Hutbe listesi şu an alınamadı. <a href={HUTBE_SOURCE} className="text-primary-600 underline">Diyanet&apos;in hutbe sayfasına gidin.</a></p>
                     )}
 
                     {older.length > 0 && (
-                        <section className="mt-6 card-minimal p-6">
+                        <section className="mt-6">
                             <h2 className="font-serif text-xl font-semibold">Önceki hutbeler</h2>
-                            <ul className="mt-2">
-                                {older.map(h => (
-                                    <li key={h.date + h.title} className="py-4 border-t border-brass/25 first:border-t-0">
-                                        <p className="text-sm text-muted">{h.date}</p>
-                                        <p className="font-serif text-lg">{h.title}</p>
-                                        {h.audio && <audio controls preload="none" src={h.audio} className="mt-2 w-full" />}
-                                        <p className="mt-2 text-sm"><Links h={h} /></p>
+                            <ul className="mt-3 card-minimal p-3">
+                                {older.map((h, i) => (
+                                    <li key={h.date + h.title}>
+                                        <button type="button" onClick={() => setNow(i + 1)} aria-current={now === i + 1}
+                                            className={`w-full flex items-center gap-3 px-3 min-h-[60px] rounded-xl text-left hover:bg-[#EFE5D2] ${now === i + 1 ? 'bg-[#EFE5D2]' : ''}`}>
+                                            <span className="shrink-0 w-9 h-9 rounded-full border border-brass/60 text-gold flex items-center justify-center">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+                                            </span>
+                                            <span className="flex-1 font-serif text-lg">{h.title}</span>
+                                            <span className={`text-sm tabular-nums ${now === i + 1 ? 'text-primary-700 font-semibold' : 'text-muted'}`}>{now === i + 1 ? 'Çalıyor' : h.date}</span>
+                                        </button>
                                     </li>
                                 ))}
                             </ul>
@@ -67,11 +74,15 @@ export default function HutbePage({ list }: { list: Hutbe[] }) {
                     )}
 
                     <p className="mt-4 text-sm text-muted">
-                        Hutbeler Diyanet İşleri Başkanlığı&apos;na aittir; ses ve metin doğrudan{' '}
-                        <a href={HUTBE_SOURCE} target="_blank" rel="noopener" className="underline">Diyanet&apos;in sayfasından</a> açılır.
+                        Hutbeler Diyanet İşleri Başkanlığı&apos;na aittir; ses doğrudan{' '}
+                        <a href={HUTBE_SOURCE} target="_blank" rel="noopener" className="underline">Diyanet&apos;in sayfasından</a> çalınır.
                     </p>
                 </div>
             </main>
+
+            {now >= 0 && list[now] && (
+                <Player title={list[now].title} src={list[now].audio} onClose={() => setNow(-1)} />
+            )}
         </>
     );
 }

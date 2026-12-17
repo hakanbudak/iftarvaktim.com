@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import Player from '@/components/content/Player';
 import { surahs, surahAudio } from '@/data/surahs';
 
 const title = 'Kur\'an Dinle: 114 Sure Sesli Kur\'an-ı Kerim | İftarVaktim';
@@ -9,12 +10,6 @@ const description = 'Kur\'an-ı Kerim\'in 114 suresini reklamsız dinleyin. Sure
 export default function Kuran() {
     // Çalan surenin sıra numarası (1-114); 0 = henüz seçilmedi
     const [now, setNow] = useState(0);
-    const audio = useRef<HTMLAudioElement>(null);
-
-    useEffect(() => {
-        if (now) audio.current?.play().catch(() => { /* tarayıcı izin vermezse kullanıcı oynat düğmesine basar */ });
-    }, [now]);
-
     return (
         <>
             <Head>
@@ -42,7 +37,7 @@ export default function Kuran() {
                                         className={`w-full flex items-center gap-3 px-3 min-h-[52px] rounded-xl text-left hover:bg-[#EFE5D2] ${playing ? 'bg-[#EFE5D2]' : ''}`}>
                                         <span className="w-8 text-sm text-gold tabular-nums">{i + 1}</span>
                                         <span className="flex-1 font-serif text-lg">{name}</span>
-                                        <span className="text-sm text-muted">{playing ? 'Çalıyor' : `${ayahs} ayet`}</span>
+                                        <span className={`text-sm ${playing ? 'text-primary-700 font-semibold' : 'text-muted'}`}>{playing ? 'Çalıyor' : `${ayahs} ayet`}</span>
                                     </button>
                                 </li>
                             );
@@ -52,15 +47,10 @@ export default function Kuran() {
                 </div>
             </main>
 
+            {/* Sure bitince sıradaki; Nâs'tan sonra durur */}
             {now > 0 && (
-                <div className="sticky bottom-0 z-10 bg-night text-[#F6EEDC] px-4 py-3">
-                    <div className="max-w-3xl mx-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <p className="font-serif text-lg">{now}. {surahs[now - 1][0]} Suresi</p>
-                        {/* Sure bitince sıradaki; Nâs'tan sonra durur */}
-                        <audio ref={audio} controls src={surahAudio(now)} className="flex-1 min-w-[240px] h-11"
-                            onEnded={() => setNow(now < surahs.length ? now + 1 : 0)} />
-                    </div>
-                </div>
+                <Player title={`${now}. ${surahs[now - 1][0]} Suresi`} src={surahAudio(now)}
+                    onEnded={() => setNow(now < surahs.length ? now + 1 : 0)} onClose={() => setNow(0)} />
             )}
         </>
     );
