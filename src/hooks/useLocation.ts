@@ -14,7 +14,7 @@ export const useLocationRedirect = () => {
             if (!getCityFromSlug(citySlug)) return false;
             const districtSlug = toSlug(districtName);
             const hasDistrict = !!getDistrictFromSlug(citySlug, districtSlug);
-            router.replace(hasDistrict ? `/${citySlug}/${districtSlug}` : `/${citySlug}`);
+            router.replace((hasDistrict ? `/${citySlug}/${districtSlug}` : `/${citySlug}`) + window.location.hash);
             return true;
         };
 
