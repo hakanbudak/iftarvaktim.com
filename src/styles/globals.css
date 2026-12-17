@@ -31,3 +31,9 @@ body {
         background-size: 56px 56px;
     }
 }
+/* "İmsakiyeyi indir": yazdırırken (ya da PDF'e kaydederken) sayfada yalnızca aylık tablo kalır */
+@media print {
+  body * { visibility: hidden; }
+  #aylik, #aylik * { visibility: visible; }
+  #aylik { position: absolute; top: 0; left: 0; width: 100%; }
+}

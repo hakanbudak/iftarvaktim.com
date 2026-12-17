@@ -4,9 +4,10 @@ import { useRouter } from 'next/router';
 
 // Her sayfanın üstü: solda logo ve ad, sağda dört bağlantı. Telefonda "Bugün" gizlenir; logoya dokunmak aynı yere götürür.
 const SiteHeader = () => {
-    // İl listesi sayaç sayfalarının hepsinde vardır; oradayken sayfa değişmeden listeye inilir
-    const hasCities = ['/', '/[city]', '/[city]/[district]'].includes(useRouter().pathname);
-    const links = [['/', 'Bugün'], ['/imsakiye', 'İmsakiye'], [hasCities ? '#iller' : '/#iller', 'Şehirler'], ['/rehber', 'Rehber']];
+    // Aylık tablo ve il listesi sayaç sayfalarının hepsinde vardır; oradayken sayfa değişmeden o bölüme inilir.
+    // shortcut: Ramazan imsakiyesi (/imsakiye) veri gelene kadar 404'tür, o yüzden burada yok; il sayfaları veri gelince kendi bağlantısını gösterir
+    const here = ['/', '/[city]', '/[city]/[district]'].includes(useRouter().pathname);
+    const links = [['/', 'Bugün'], [here ? '#aylik' : '/#aylik', 'Aylık'], [here ? '#iller' : '/#iller', 'Şehirler'], ['/rehber', 'Rehber']];
 
     return (
         <header className="bg-background border-b border-brass/30">

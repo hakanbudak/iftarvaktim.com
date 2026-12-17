@@ -43,10 +43,15 @@ const MonthlyPrayerTimes = ({ monthlyTimes, dates }: Props) => {
     };
 
     return (
-        <div className="w-full">
+        <div id="aylik" className="w-full scroll-mt-4">
             <div className="mb-5 text-center">
                 <h2 className="font-serif text-[25px] lg:text-3xl font-semibold text-ink">Aylık İmsakiye</h2>
                 <p className="mt-1 text-sm text-muted">{monthlyTimes.length} günlük namaz vakitleri</p>
+                {/* Tarayıcının yazdırma penceresi "PDF olarak kaydet" seçeneğini sunar; yazdırırken yalnızca bu tablo görünür (globals.css) */}
+                <button type="button" onClick={() => window.print()}
+                    className="print:hidden mt-3 inline-flex items-center gap-2 bg-ivory hover:bg-[#EFE5D2] text-ink px-4 min-h-[44px] rounded-full border border-brass/50 transition-colors text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brass">
+                    <span aria-hidden="true" className="text-brass">↓</span> İmsakiyeyi indir (PDF) ya da yazdır
+                </button>
             </div>
 
             {/* Table Container */}
