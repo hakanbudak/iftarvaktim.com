@@ -114,6 +114,13 @@ const generateSitemap = () => {
   </url>`);
   });
 
+  ['kuran', 'hutbe'].forEach(page => urls.push(`  <url>
+    <loc>${SITE_URL}/${page}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>`));
+
   urls.push(`  <url>
     <loc>${SITE_URL}/sayac</loc>
     <lastmod>${today}</lastmod>

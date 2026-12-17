@@ -30,7 +30,7 @@ const SiteFooter = () => (
                     <p className="font-serif text-2xl font-semibold"><span aria-hidden="true" className="text-[#E6CF98]">☾ </span>iftarvaktim</p>
                     <p className="mt-1 font-serif italic text-[#E6CF98]">Hayırlı Ramazanlar · Hayırlı iftarlar</p>
                     <nav className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1">
-                        {[['/', 'Ana Sayfa'], ['/rehber', 'Ramazan Rehberi'], ['/sayac', 'Sitenize iftar sayacı ekleyin']].map(([href, name]) => (
+                        {[['/', 'Ana Sayfa'], ['/kuran', 'Kur\'an Dinle'], ['/hutbe', 'Cuma Hutbesi'], ['/rehber', 'Ramazan Rehberi'], ['/sayac', 'Sitenize iftar sayacı ekleyin']].map(([href, name]) => (
                             <Link key={href} href={href} className="py-2.5 hover:text-[#E6CF98] hover:underline">{name}</Link>
                         ))}
                     </nav>

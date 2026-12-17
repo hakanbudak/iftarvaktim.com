@@ -6,4 +6,6 @@
 - İl sayfası: https://www.iftarvaktim.com/{il} (örnek: https://www.iftarvaktim.com/izmir)
 - İlçe sayfası: https://www.iftarvaktim.com/{il}/{ilce} (örnek: https://www.iftarvaktim.com/izmir/karsiyaka)
 - Her sayfada o günün imsak, güneş, öğle, ikindi, akşam (iftar) ve yatsı vakitleri ile sonraki 30 günün tablosu bulunur.
+- Kur'an dinleme (114 sure, ses): https://www.iftarvaktim.com/kuran
+- Haftalık cuma hutbesi (Diyanet, ses ve PDF bağlantısı): https://www.iftarvaktim.com/hutbe
 - Tüm sayfalar: https://www.iftarvaktim.com/sitemap.xml
